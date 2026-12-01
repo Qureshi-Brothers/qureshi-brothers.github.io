@@ -57,9 +57,9 @@ a{color:inherit}button{font:inherit;cursor:pointer}img{max-width:100%;display:bl
 .btn svg{width:20px;height:20px}
 .gold{background:var(--gold);color:#141414}.gold:hover{background:#d9b472}
 .line{border:1px solid #0b2540;color:#0b2540;background:rgba(255,255,255,.35)}.line:hover{background:rgba(255,255,255,.7)}
-.phone{width:clamp(150px,19vw,240px);aspect-ratio:9/18;background:#111;border-radius:clamp(22px,2.6vw,34px);padding:clamp(6px,.7vw,9px);box-shadow:0 30px 60px rgba(0,0,0,.35),inset 0 0 0 2px #333;position:relative;flex:none}
-.phone::before{content:"";position:absolute;top:clamp(10px,1.2vw,15px);left:50%;transform:translateX(-50%);width:26%;height:clamp(9px,1.1vw,14px);background:#111;border-radius:99px;z-index:2}
-.phone img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:clamp(16px,2vw,26px)}
+.phone{width:clamp(150px,19vw,240px);aspect-ratio:9/18;background:linear-gradient(145deg,#2b3038,#0f1216);border-radius:clamp(12px,1.4vw,18px);padding:clamp(3px,.35vw,4px);box-shadow:0 26px 50px rgba(2,40,80,.28),inset 0 0 0 1px #4a515c;position:relative;flex:none}
+.phone::before{display:none}
+.phone img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:clamp(9px,1.1vw,14px)}
 .trust{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line)}
 .trust div{display:flex;align-items:center;justify-content:center;gap:12px;padding:20px 10px;font-size:14.5px;font-weight:600}
 .trust div+div{border-left:1px solid var(--line)}
@@ -75,7 +75,7 @@ a{color:inherit}button{font:inherit;cursor:pointer}img{max-width:100%;display:bl
 .count{color:var(--soft);font-size:14px}
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px 22px;padding-bottom:72px}
 .p{display:flex;flex-direction:column}
-.case{position:relative;aspect-ratio:1/1.12;background:linear-gradient(160deg,var(--tint),#e4ece8);display:flex;justify-content:center;align-items:center;overflow:hidden;border-radius:2px;cursor:pointer}
+.case{position:relative;aspect-ratio:1/1.12;background:radial-gradient(120% 90% at 30% 15%,#f4faff 0%,#c4e2fa 42%,#86c1ec 100%);display:flex;justify-content:center;align-items:center;overflow:hidden;border-radius:2px;cursor:pointer}
 .case .phone{width:min(46%,170px);transition:transform .45s ease;box-shadow:0 18px 34px rgba(0,0,0,.22)}
 .case .phone.bk{position:absolute;transform:translateX(42%) rotate(8deg) scale(.9);opacity:.95;z-index:0}
 .case .phone.fr{z-index:1;transform:translateX(-14%)}
@@ -108,7 +108,7 @@ a{color:inherit}button{font:inherit;cursor:pointer}img{max-width:100%;display:bl
 .ra:disabled{opacity:.35;cursor:default}
 [hidden]{display:none!important}
 .rail figure{margin:0;flex:none;scroll-snap-align:start;text-align:center}
-.rail .phone{width:220px;box-shadow:0 14px 26px rgba(2,62,107,.22),inset 0 0 0 2px #333}
+.rail .phone{width:220px;box-shadow:0 14px 26px rgba(2,62,107,.22),inset 0 0 0 1px #4a515c}
 .rail figcaption{margin-top:12px;font-size:14px;color:#1d4466;font-weight:600}
 .rail .wide{width:380px;aspect-ratio:auto;height:auto;border-radius:16px;padding:8px}
 .rail .wide::before{display:none}.rail .wide img{border-radius:10px;height:460px}
@@ -128,7 +128,7 @@ footer ul a{text-decoration:none}footer ul a:hover{color:var(--gold)}
 .qv{position:fixed;inset:0;z-index:20;background:rgba(10,14,13,.65);display:none;align-items:center;justify-content:center;padding:16px}
 .qv.on{display:flex}
 .box{background:var(--bg);color:var(--ink);max-width:980px;width:100%;max-height:94vh;overflow:auto;position:relative}
-.gal{background:var(--tint);position:relative}
+.gal{background:radial-gradient(120% 90% at 30% 15%,#f4faff 0%,#c4e2fa 42%,#86c1ec 100%);position:relative}
 .gtrack{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .gtrack::-webkit-scrollbar{display:none}
 .slide{flex:0 0 100%;scroll-snap-align:center;display:flex;justify-content:center;align-items:center;padding:28px 70px 40px}
@@ -266,7 +266,7 @@ footer ul a{text-decoration:none}footer ul a:hover{color:var(--gold)}
 </div></div>
 
 <section class="wrap" id="software">
-<div class="ctitle"><h2>Hamare Software</h2><p>Kisi bhi card par click karein aur us app ki saari screens dekhein</p></div>
+<div class="ctitle"><h2>Hamare Software</h2><p>Kisi bhi card par click karein aur us app ki saari photos dekhein</p></div>
 <div class="bar">
 <div class="chips" role="group" aria-label="Filter">
 <button class="chip" data-f="all" aria-pressed="true">All</button>
@@ -313,7 +313,7 @@ footer ul a{text-decoration:none}footer ul a:hover{color:var(--gold)}
 <div><h3>Apna software banwayein</h3><ul><li>Aapka kaam list mein nahi? Hum aapke kaam ke hisaab se naya bana dete hain.</li></ul>
 <p><a class="btn gold" style="min-height:46px;padding:0 20px" href="https://wa.me/923212802606?text=Mujhe%20apne%20karobar%20ke%20liye%20software%20chahiye" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Baat karein</a></p></div>
 </div>
-<div class="fbot"><span>&copy; 2026 Qureshi Software Hub</span><span>Screens mein naam aur raqam namoone ke hain</span></div>
+<div class="fbot"><span>&copy; 2026 Qureshi Software Hub</span><span>Photos mein naam aur raqam namoone ke hain</span></div>
 </div></footer>
 
 <div class="qv" id="qv" role="dialog" aria-modal="true" aria-labelledby="qvt"><div class="box">
@@ -345,7 +345,7 @@ document.getElementById('cats').innerHTML='<a href="#software">All Software</a>'
 document.getElementById('flist').innerHTML=items.map(i=>`<li><a href="#software" data-go="${i.id}">${i.n}</a></li>`).join('');
 const grid=document.getElementById('grid'),count=document.getElementById('count');
 let filt='all';
-const card=i=>`<article class="p"><div class="case" data-q="${i.id}" role="button" tabindex="0" aria-label="${i.n} ki screens dekhein">${i.tag?`<span class="tag ${i.live?'live':''}">${i.tag}</span>`:''}${i.img[1]?`<div class="phone bk"><img src="img/${i.img[1]}.jpg" alt="" loading="lazy"></div>`:''}<div class="phone fr"><img src="img/${i.img[0]}.jpg" alt="${i.n} app ki screen" loading="lazy"></div><span class="nshot">${i.img.length} screens</span></div><h3>${i.n}</h3><div class="k">${i.k}</div><p class="d">${i.d}</p><div class="acts"><button class="b o" data-q="${i.id}">Screens</button><a class="b f" href="${wa(i.n+' ka demo chahiye')}" target="_blank" rel="noopener">Demo lein</a></div></article>`;
+const card=i=>`<article class="p"><div class="case" data-q="${i.id}" role="button" tabindex="0" aria-label="${i.n} ki photos dekhein">${i.tag?`<span class="tag ${i.live?'live':''}">${i.tag}</span>`:''}${i.img[1]?`<div class="phone bk"><img src="img/${i.img[1]}.jpg" alt="" loading="lazy"></div>`:''}<div class="phone fr"><img src="img/${i.img[0]}.jpg" alt="${i.n} app ki screen" loading="lazy"></div><span class="nshot">${i.img.length} photos</span></div><h3>${i.n}</h3><div class="k">${i.k}</div><p class="d">${i.d}</p><div class="acts"><button class="b o" data-q="${i.id}">Photos</button><a class="b f" href="${wa(i.n+' ka demo chahiye')}" target="_blank" rel="noopener">Demo lein</a></div></article>`;
 const render=()=>{const l=items.filter(i=>filt=='all'||i.g==filt);grid.innerHTML=l.map(card).join('');count.textContent=l.length+' software'};
 render();
 document.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>{filt=c.dataset.f;document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===c));render()}));
