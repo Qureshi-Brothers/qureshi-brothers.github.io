@@ -40,6 +40,8 @@ a{color:inherit}button{font:inherit;cursor:pointer}img{max-width:100%;display:bl
 .icons{grid-column:3;display:flex;justify-content:flex-end;gap:4px}
 .icons a{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;text-decoration:none}
 .icons a:hover{background:var(--tint)}.icons svg{width:22px;height:22px}
+.icons a.login{width:auto;height:auto;min-height:40px;padding:0 18px;border-radius:3px;font-size:15px;margin-left:6px}.icons a.login:hover{background:#d9b472}
+@media(max-width:600px){.icons a.login{min-height:36px;padding:0 12px;font-size:14px;margin-left:2px}}
 .cats{display:flex;justify-content:safe center;gap:28px;padding:0 0 12px;font-size:15px;overflow-x:auto;scrollbar-width:none}
 .cats a{flex:none;text-decoration:none;color:var(--soft);padding:4px 0;border-bottom:1.5px solid transparent}
 .cats a:hover{color:var(--ink);border-color:var(--gold)}
@@ -170,6 +172,7 @@ footer ul a{text-decoration:none}footer ul a:hover{color:var(--gold)}
 <div class="icons">
 <a href="#software" aria-label="Software dekhein"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4" stroke-linecap="round"/></svg></a>
 <a href="https://wa.me/923212802606" target="_blank" rel="noopener" aria-label="WhatsApp"><svg><use href="#wa"/></svg></a>
+<a class="btn gold login" href="https://apps.qureshibrothers.digital">Login</a>
 </div></div>
 <nav class="cats" id="cats"></nav>
 </div></header>
@@ -181,6 +184,7 @@ footer ul a{text-decoration:none}footer ul a:hover{color:var(--gold)}
 <div class="btns">
 <a class="btn gold" href="https://wa.me/923212802606?text=Assalam%20o%20Alaikum%2C%20mujhe%20free%20demo%20chahiye" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Free demo lein</a>
 <a class="btn line" href="#software">All Software</a>
+<a class="btn gold" href="https://apps.qureshibrothers.digital">Login</a>
 </div>
 <svg class="scene" viewBox="0 0 1100 470" role="img" aria-label="Laptop par software, POS machine, thermal printer aur network">
 <defs>
