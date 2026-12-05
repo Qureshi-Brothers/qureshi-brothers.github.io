@@ -37,7 +37,8 @@ a{color:inherit}button{font:inherit;cursor:pointer}img{max-width:100%;display:bl
 .logo{grid-column:2;text-decoration:none;display:flex;align-items:center;gap:12px}
 .logo img{width:clamp(46px,4.4vw,58px);height:auto;flex:none;border-radius:12px}
 .logo span{text-align:left}
-.logo b{display:block;font:400 clamp(24px,3vw,32px)/1 Marcellus,serif;letter-spacing:.06em;color:#0d2f6e}
+@font-face{font-family:QLogo;src:url(fonts/qureshi-logo.woff2) format("woff2");font-display:swap}
+.logo b{display:block;font:700 italic clamp(30px,3.6vw,42px)/1 QLogo,"Times New Roman",serif;color:#0d2f6e}
 .logo small{display:block;font-size:11px;color:#b8913f;letter-spacing:.36em;margin-top:6px;font-weight:700}
 .icons{grid-column:3;display:flex;justify-content:flex-end;gap:4px}
 .icons a{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;text-decoration:none}
@@ -46,10 +47,10 @@ a{color:inherit}button{font:inherit;cursor:pointer}img{max-width:100%;display:bl
 .icons a.hb{display:inline-flex;align-items:center;white-space:nowrap;width:auto;height:auto;min-height:42px;padding:0 18px;border-radius:8px;font-size:15px;margin-left:6px;gap:7px}
 .icons a.hb svg{width:18px;height:18px}
 .blue{background:linear-gradient(135deg,#1a73e8,#0d2f6e);color:#fff;border:1.5px solid #d4af5f}.blue:hover,.icons a.blue:hover{background:linear-gradient(135deg,#2a83f5,#123c86)}
-@media(max-width:600px){.icons a.hb{min-height:36px;padding:0 10px;font-size:13.5px;margin-left:4px;gap:5px}.icons a.hb svg{display:none}.logo small{letter-spacing:.16em!important;white-space:nowrap}.logo b{font-size:19px!important}.logo img{width:42px}.icons a.srch{display:none}}
+@media(max-width:600px){.icons a.hb{min-height:36px;padding:0 10px;font-size:13.5px;margin-left:4px;gap:5px}.icons a.hb svg{display:none}.logo small{letter-spacing:.16em!important;white-space:nowrap}.logo b{font-size:27px!important}.logo img{width:42px}.icons a.srch{display:none}}
 .cats{display:flex;justify-content:safe center;gap:28px;padding:0 0 12px;font-size:15px;overflow-x:auto;scrollbar-width:none}
-.cats a{flex:none;text-decoration:none;color:var(--soft);padding:4px 0;border-bottom:1.5px solid transparent}
-.cats a:hover{color:var(--ink);border-color:var(--gold)}
+.cats a{flex:none;text-decoration:none;color:#1a4fa0;font-weight:500;padding:4px 0;border-bottom:1.5px solid transparent}
+.cats a:hover{color:#0d2f6e;border-color:var(--gold)}
 .hero{background:#050a1f;color:#fff;overflow:hidden;position:relative}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .banner{display:block;width:100%;max-width:1672px;height:auto;margin:0 auto}
@@ -172,7 +173,7 @@ footer ul a{text-decoration:none}footer ul a:hover{color:var(--gold)}
 
 <header class="top"><div class="wrap">
 <div class="row1">
-<a class="logo" href="#top" aria-label="Qureshi Software Hub"><img src="img/logo-icon.png" width="64" height="64" alt="Qureshi Software Hub logo"><span><b>QURESHI</b><small>SOFTWARE HUB</small></span></a>
+<a class="logo" href="#top" aria-label="Qureshi Software Hub"><img src="img/logo-icon.png" width="64" height="64" alt="Qureshi Software Hub logo"><span><b>Qureshi</b><small>SOFTWARE HUB</small></span></a>
 <div class="icons">
 <a class="srch" href="#software" aria-label="See software"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4" stroke-linecap="round"/></svg></a>
 <a class="btn blue hb" href="https://wa.me/923212802606?text=Assalam%20o%20Alaikum%2C%20I%20want%20a%20free%20demo" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Free demo</a>
