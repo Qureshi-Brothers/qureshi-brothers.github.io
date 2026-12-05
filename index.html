@@ -75,10 +75,12 @@ a{color:inherit}button{font:inherit;cursor:pointer}img{max-width:100%;display:bl
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px 22px;padding-bottom:72px}
 .p{display:flex;flex-direction:column}
 .case{position:relative;aspect-ratio:1/1.12;background:radial-gradient(120% 90% at 30% 15%,#f4faff 0%,#c4e2fa 42%,#86c1ec 100%);display:flex;justify-content:center;align-items:center;overflow:hidden;border-radius:2px;cursor:pointer}
-.case .phone{width:min(46%,170px);transition:transform .45s ease;box-shadow:0 18px 34px rgba(0,0,0,.22)}
-.case .phone.bk{position:absolute;transform:translateX(42%) rotate(8deg) scale(.9);opacity:.95;z-index:0}
-.case .phone.fr{z-index:1;transform:translateX(-14%)}
-.p:hover .case .phone.fr{transform:translateX(-14%) translateY(-6px)}
+.ctrack{position:absolute;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.ctrack::-webkit-scrollbar{display:none}
+.cs{flex:0 0 100%;scroll-snap-align:center;display:flex;justify-content:center;align-items:center}
+.case .phone{width:min(42%,170px);box-shadow:0 18px 34px rgba(0,0,0,.22)}
+.ca{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#141414;font-size:24px;line-height:1;display:grid;place-items:center;box-shadow:0 3px 10px rgba(0,0,0,.2)}
+.ca.l{left:8px}.ca.r{right:8px}.ca:disabled{opacity:0;pointer-events:none}
 .tag{position:absolute;top:12px;left:12px;font-size:12px;font-weight:600;padding:4px 10px;background:#fff;color:#141414;z-index:3}
 .tag.live{background:var(--em);color:#fff}
 .nshot{position:absolute;bottom:12px;right:12px;z-index:3;background:rgba(20,20,20,.75);color:#fff;font-size:12px;padding:3px 9px;border-radius:99px}
@@ -149,8 +151,8 @@ footer ul a{text-decoration:none}footer ul a:hover{color:var(--gold)}
 @media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.fcols{grid-template-columns:1fr 1fr}.trust{grid-template-columns:repeat(2,minmax(0,1fr))}.trust div:nth-child(3){border-left:0}.trust div:nth-child(n+3){border-top:1px solid var(--line)}.cfe{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:780px){.chead,.box .in{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}.cats{justify-content:flex-start}.rail .phone{width:180px}.rail .wide{width:300px}.rail .wide img{height:360px}}
 @media(max-width:600px){.row1{grid-template-columns:auto 1fr auto;padding:10px 0}.logo{grid-column:1;gap:9px}.logo b{font-size:21px}.logo small{font-size:9.5px;letter-spacing:.28em}.icons{grid-column:3}.icons a{width:40px;height:40px}.cats{gap:20px;font-size:14px}.fcols{grid-template-columns:minmax(0,1fr)}.hin p{font-size:16px}.btns .btn{flex:1 1 100%;justify-content:center}.trust div{font-size:13px;gap:8px;padding:14px 6px;flex-direction:column;text-align:center}.ctitle{padding-top:36px}.bar{padding:18px 0}.chip{padding:0 14px;font-size:13.5px}.grid{gap:30px 14px}.p h3{font-size:19px}.acts{grid-template-columns:minmax(0,1fr)}.qv{padding:0}.box{max-height:100vh;height:100%}.slide{padding:22px 56px 40px}.ga{width:42px;height:42px;font-size:24px}.ga.l{left:6px}.ga.r{right:6px}.box .in{padding:8px 18px 24px}.box h2{font-size:28px}.fbot{padding-bottom:86px}.ra.l{left:-2px}.ra.r{right:-2px}.inds button{padding:0 13px;font-size:13.5px}.steps .st{padding:22px 16px}.big{font-size:24px}}
-@media(max-width:440px){.grid{grid-template-columns:minmax(0,1fr)}.cfe{grid-template-columns:minmax(0,1fr)}.case{aspect-ratio:1/0.95}}
-@media(prefers-reduced-motion:reduce){.track{animation:none}.case .phone{transition:none}}
+@media(max-width:440px){.grid{grid-template-columns:minmax(0,1fr)}.cfe{grid-template-columns:minmax(0,1fr)}.case{aspect-ratio:1/0.95}.case .phone{width:37%}}
+@media(prefers-reduced-motion:reduce){.track{animation:none}}
 </style>
 </head>
 <body>
@@ -274,8 +276,9 @@ document.getElementById('cats').innerHTML='<a href="#software">All Software</a>'
 document.getElementById('flist').innerHTML=items.map(i=>`<li><a href="#software" data-go="${i.id}">${i.n}</a></li>`).join('');
 const grid=document.getElementById('grid'),count=document.getElementById('count');
 let filt='all';
-const card=i=>`<article class="p"><div class="case" data-q="${i.id}" role="button" tabindex="0" aria-label="See ${i.n} photos">${i.tag?`<span class="tag ${i.live?'live':''}">${i.tag}</span>`:''}${i.img[1]?`<div class="phone bk"><img src="img/${i.img[1]}.jpg" alt="" loading="lazy"></div>`:''}<div class="phone fr"><img src="img/${i.img[0]}.jpg" alt="${i.n} app screen" loading="lazy"></div><span class="nshot">${i.img.length} photos</span></div><h3>${i.n}</h3><div class="k">${i.k}</div><p class="d">${i.d}</p><div class="acts"><button class="b o" data-q="${i.id}">Photos</button><a class="b f" href="${wa('I want a demo of '+i.n)}" target="_blank" rel="noopener">Get demo</a></div></article>`;
-const render=()=>{const l=items.filter(i=>filt=='all'||i.g==filt);grid.innerHTML=l.map(card).join('');count.textContent=l.length+' software'};
+const card=i=>`<article class="p"><div class="case" data-q="${i.id}" role="button" tabindex="0" aria-label="See ${i.n} photos">${i.tag?`<span class="tag ${i.live?'live':''}">${i.tag}</span>`:''}<div class="ctrack">${i.img.map((s,n)=>`<div class="cs"><div class="phone"><img src="img/${s}.jpg" alt="${n?'':i.n+' app screen'}" loading="lazy"></div></div>`).join('')}</div>${i.img.length>1?'<button class="ca l" data-c="-1" aria-label="Previous photo" disabled>&#8249;</button><button class="ca r" data-c="1" aria-label="Next photo">&#8250;</button>':''}<span class="nshot">1 / ${i.img.length}</span></div><h3>${i.n}</h3><div class="k">${i.k}</div><p class="d">${i.d}</p><div class="acts"><button class="b o" data-q="${i.id}">Photos</button><a class="b f" href="${wa('I want a demo of '+i.n)}" target="_blank" rel="noopener">Get demo</a></div></article>`;
+const cupd=t=>{const c=t.parentNode,n=t.children.length,k=Math.round(t.scrollLeft/t.clientWidth);c.querySelector('.nshot').textContent=(k+1)+' / '+n;const a=c.querySelectorAll('.ca');if(a.length){a[0].disabled=k<=0;a[1].disabled=k>=n-1}};
+const render=()=>{const l=items.filter(i=>filt=='all'||i.g==filt);grid.innerHTML=l.map(card).join('');count.textContent=l.length+' software';grid.querySelectorAll('.ctrack').forEach(t=>t.addEventListener('scroll',()=>cupd(t),{passive:true}))};
 render();
 document.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>{filt=c.dataset.f;document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===c));render()}));
 const rail=document.getElementById('rail'),ib=document.getElementById('inds');
@@ -296,7 +299,7 @@ const gto=n=>{gi=Math.max(0,Math.min(gnum-1,n));gt.scrollTo({left:gi*gt.clientWi
 gt.addEventListener('scroll',()=>{const n=Math.round(gt.scrollLeft/gt.clientWidth);if(n!==gi){gi=n;gupd()}},{passive:true});
 const open=id=>{const i=items.find(x=>x.id==id);if(!i)return;gt.innerHTML=i.img.map(s=>`<div class="slide">${ph(s,i.n+' screen',false)}</div>`).join('');gnum=i.img.length;gi=0;qv.classList.add('on');qv.querySelector('.box').scrollTop=0;gt.scrollLeft=0;gupd();document.getElementById('qvt').textContent=i.n;document.getElementById('qk').textContent=i.k;document.getElementById('qd').textContent=i.d;document.getElementById('ql').innerHTML=i.f.map(x=>`<li>${x}</li>`).join('');document.getElementById('qa').innerHTML=`<a class="btn gold" href="${wa('Please tell me about '+i.n)}" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Ask on WhatsApp</a>`;qv.classList.add('on');document.getElementById('qx').focus()};
 const close=()=>qv.classList.remove('on');
-grid.addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(b)open(b.dataset.q)});
+grid.addEventListener('click',e=>{const c=e.target.closest('.ca');if(c){e.stopPropagation();const t=c.parentNode.querySelector('.ctrack');t.scrollBy({left:c.dataset.c*t.clientWidth,behavior:'smooth'});return}const b=e.target.closest('[data-q]');if(b)open(b.dataset.q)});
 grid.addEventListener('keydown',e=>{if(e.key=='Enter'){const b=e.target.closest('[data-q]');if(b)open(b.dataset.q)}});
 document.getElementById('qx').addEventListener('click',close);
 qv.addEventListener('click',e=>{if(e.target===qv)close()});
