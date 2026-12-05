@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="google-site-verification" content="3W5UGd4TMTJx6TvUQ91TobdqBksuFFleOTGvQYMwedA" />
 <script>if(location.hostname.indexOf('github.io')>-1){location.replace('https://softwarehub.qureshibrothers.digital'+location.pathname+location.search+location.hash);}</script>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="canonical" href="https://softwarehub.qureshibrothers.digital/">
 <meta name="color-scheme" content="light">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -33,15 +35,18 @@ a{color:inherit}button{font:inherit;cursor:pointer}img{max-width:100%;display:bl
 .top{border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:5}
 .row1{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:14px 0;gap:12px}
 .logo{grid-column:2;text-decoration:none;display:flex;align-items:center;gap:12px}
-.logo svg{width:clamp(42px,4vw,50px);height:auto;flex:none}
+.logo img{width:clamp(46px,4.4vw,58px);height:auto;flex:none;border-radius:12px}
 .logo span{text-align:left}
-.logo b{display:block;font:400 clamp(24px,3vw,32px)/1 Marcellus,serif;letter-spacing:.06em}
-.logo small{display:block;font-size:11px;color:#0284c7;letter-spacing:.36em;margin-top:6px;font-weight:700}
+.logo b{display:block;font:400 clamp(24px,3vw,32px)/1 Marcellus,serif;letter-spacing:.06em;color:#0d2f6e}
+.logo small{display:block;font-size:11px;color:#b8913f;letter-spacing:.36em;margin-top:6px;font-weight:700}
 .icons{grid-column:3;display:flex;justify-content:flex-end;gap:4px}
 .icons a{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;text-decoration:none}
 .icons a:hover{background:var(--tint)}.icons svg{width:22px;height:22px}
-.icons a.login{width:auto;height:auto;min-height:40px;padding:0 18px;border-radius:3px;font-size:15px;margin-left:6px}.icons a.login:hover{background:#d9b472}
-@media(max-width:600px){.icons a.login{min-height:36px;padding:0 12px;font-size:14px;margin-left:2px}}
+.icons{align-items:center}
+.icons a.hb{display:inline-flex;align-items:center;white-space:nowrap;width:auto;height:auto;min-height:42px;padding:0 18px;border-radius:8px;font-size:15px;margin-left:6px;gap:7px}
+.icons a.hb svg{width:18px;height:18px}
+.blue{background:linear-gradient(135deg,#1a73e8,#0d2f6e);color:#fff;border:1.5px solid #d4af5f}.blue:hover,.icons a.blue:hover{background:linear-gradient(135deg,#2a83f5,#123c86)}
+@media(max-width:600px){.icons a.hb{min-height:36px;padding:0 10px;font-size:13.5px;margin-left:4px;gap:5px}.icons a.hb svg{display:none}.logo small{letter-spacing:.16em!important;white-space:nowrap}.logo b{font-size:19px!important}.logo img{width:42px}.icons a.srch{display:none}}
 .cats{display:flex;justify-content:safe center;gap:28px;padding:0 0 12px;font-size:15px;overflow-x:auto;scrollbar-width:none}
 .cats a{flex:none;text-decoration:none;color:var(--soft);padding:4px 0;border-bottom:1.5px solid transparent}
 .cats a:hover{color:var(--ink);border-color:var(--gold)}
@@ -167,11 +172,11 @@ footer ul a{text-decoration:none}footer ul a:hover{color:var(--gold)}
 
 <header class="top"><div class="wrap">
 <div class="row1">
-<a class="logo" href="#top" aria-label="Qureshi Software Hub"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#0369a1"/></linearGradient></defs><rect x="2" y="2" width="60" height="60" rx="16" fill="url(#lg1)"/><circle cx="29" cy="29" r="15" fill="none" stroke="#fff" stroke-width="5.5"/><path d="M24 24l-5 5 5 5M34 24l5 5-5 5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M39 39l9 9" stroke="#fff" stroke-width="5.5" stroke-linecap="round"/><circle cx="50" cy="50" r="5" fill="#c9a15b" stroke="#fff" stroke-width="2"/></svg><span><b>QURESHI</b><small>SOFTWARE HUB</small></span></a>
+<a class="logo" href="#top" aria-label="Qureshi Software Hub"><img src="img/logo-icon.png" width="64" height="64" alt="Qureshi Software Hub logo"><span><b>QURESHI</b><small>SOFTWARE HUB</small></span></a>
 <div class="icons">
-<a href="#software" aria-label="See software"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4" stroke-linecap="round"/></svg></a>
-<a href="https://wa.me/923212802606" target="_blank" rel="noopener" aria-label="WhatsApp"><svg><use href="#wa"/></svg></a>
-<a class="btn gold login" href="https://apps.qureshibrothers.digital">Login</a>
+<a class="srch" href="#software" aria-label="See software"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4" stroke-linecap="round"/></svg></a>
+<a class="btn blue hb" href="https://wa.me/923212802606?text=Assalam%20o%20Alaikum%2C%20I%20want%20a%20free%20demo" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Free demo</a>
+<a class="btn blue hb" href="https://apps.qureshibrothers.digital">Login</a>
 </div></div>
 <nav class="cats" id="cats"></nav>
 </div></header>
@@ -181,13 +186,7 @@ footer ul a{text-decoration:none}footer ul a:hover{color:var(--gold)}
 <h1 class="sr">Your full business record, in one phone</h1>
 <p class="sr">Workshop, water supply, jewellery shop, school, committee, home budget, money transfer and customer chat. Easy software for every kind of work.</p>
 <picture><source media="(max-width:700px)" srcset="img/banner-m.jpg"><img class="banner" src="img/banner.jpg" width="1672" height="941" alt="Qureshi Software Hub: custom software, websites and apps for your business"></picture>
-<div class="wrap hin">
-<div class="btns">
-<a class="btn gold" href="https://wa.me/923212802606?text=Assalam%20o%20Alaikum%2C%20I%20want%20a%20free%20demo" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Get free demo</a>
-<a class="btn line" href="#software">All Software</a>
-<a class="btn gold" href="https://apps.qureshibrothers.digital">Login</a>
-</div>
-</div></section>
+</section>
 
 <div class="wrap"><div class="trust">
 <div><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="8" y="3" width="12" height="22" rx="3"/><path d="M12 21h4"/></svg>Free setup on your phone</div>
