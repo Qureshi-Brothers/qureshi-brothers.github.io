@@ -12,14 +12,14 @@
 <title>Qureshi Software Hub</title>
 <meta name="description" content="Easy mobile software for shops, schools, committees and homes. Qureshi Software Hub, Karachi.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE elegant boutique shop window, warm and trustworthy
    IDEA a jewellery-style catalogue: every software is a product in its own display case
-   PICTURE sky-blue banner: laptop with software, POS machine, thermal printer, network; one-at-a-time galleries per app
+   PICTURE hero like the Easy Instalment site: 3 floating 3D phones showing real app photos; auto-sliding galleries per app
    COLOUR white, near-black ink, blue #1f7fc4, gold #c9a15b
    TYPE Marcellus display + Inter text
-   LAYOUT strip, logo, categories, banner, trust row, 7-card catalogue, chat band, steps, footer */
+   LAYOUT strip, logo, categories, 3-phone hero, trust row, software catalogue, chat band, steps, footer */
 :root{color-scheme:light;--bg:#ffffff;--ink:#141414;--soft:#5f6664;--line:#e7e9e8;--em:#1f7fc4;--gold:#c9a15b;--tint:#f3f1ec}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
@@ -51,16 +51,31 @@ a{color:inherit}button{font:inherit;cursor:pointer}img{max-width:100%;display:bl
 .cats{display:flex;justify-content:safe center;gap:28px;padding:0 0 12px;font-size:15px;overflow-x:auto;scrollbar-width:none}
 .cats a{flex:none;text-decoration:none;color:#1a4fa0;font-weight:500;padding:4px 0;border-bottom:1.5px solid transparent}
 .cats a:hover{color:#0d2f6e;border-color:var(--gold)}
-.hero{background:#eaf3fc;color:#fff;overflow:hidden;position:relative}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.banner{display:block;width:100%;max-width:1672px;height:auto;margin:0 auto}
-.gwrap{position:relative;background:#0a2a6b url(img/globe-bg.jpg) center/cover}
-.gwrap::before{content:"";position:absolute;inset:0;backdrop-filter:blur(30px);background:rgba(6,24,70,.25)}
-.gv{position:relative;max-width:900px;aspect-ratio:1016/670;object-fit:cover;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
-@media(max-width:900px){.gv{-webkit-mask-image:none;mask-image:none}}
-.hin{position:relative;z-index:1;text-align:center;padding:clamp(18px,3vw,30px) 0 clamp(24px,4vw,40px)}
-.hero .hin{padding-left:16px;padding-right:16px}
-.hero .btn.line{border-color:rgba(255,255,255,.7);color:#fff;background:transparent}.hero .btn.line:hover{background:rgba(255,255,255,.12)}
+.hero{--g3:linear-gradient(90deg,#4f46e5,#a855f7,#ec4899);position:relative;overflow:hidden;text-align:center;background:#fbfbfe;color:#0d1020;padding:clamp(34px,4.6vw,60px) 16px clamp(26px,3vw,44px);isolation:isolate}
+.hero .bl{position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none;z-index:-1}
+.hero .b1{width:420px;height:420px;left:-120px;top:-80px;background:#c7d2fe}.hero .b2{width:420px;height:420px;right:-120px;top:20px;background:#fbcfe8}.hero .b3{width:460px;height:300px;left:32%;bottom:60px;background:#e9d5ff}
+.hero h1{font:800 clamp(42px,6.6vw,82px)/1.04 Inter,system-ui,sans-serif;letter-spacing:-.045em}
+.hero h1 span{background:var(--g3);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .sub{color:#4a4e63;font-size:clamp(16px,1.6vw,19px);margin:16px auto 24px;max-width:34em}
+.hero .btn{border-radius:14px}
+.hgo{background:linear-gradient(135deg,#4f46e5,#9333ea 55%,#db2777);color:#fff;box-shadow:0 14px 30px rgba(124,58,237,.35)}.hgo:hover{filter:brightness(1.08)}
+.hlo{background:#0d1020;color:#fff;padding:0 34px}.hlo:hover{background:#252a45}
+.h3d{--w:clamp(132px,16.5vw,212px);position:relative;perspective:1200px;height:calc(var(--w)*2.32);margin:38px auto 0;max-width:900px}
+.hp{position:absolute;left:50%;top:0;width:var(--w);aspect-ratio:520/1066;margin-left:calc(var(--w)/-2);border-radius:clamp(20px,2.4vw,30px);padding:clamp(5px,.6vw,7px);background:linear-gradient(145deg,#2b2f45,#0a0b14);box-shadow:-24px 36px 56px rgba(60,40,140,.34);animation:hfl 6s ease-in-out infinite}
+.hp img{position:absolute;inset:clamp(5px,.6vw,7px);width:calc(100% - 2*clamp(5px,.6vw,7px));height:calc(100% - 2*clamp(5px,.6vw,7px));object-fit:cover;object-position:top;border-radius:clamp(15px,1.9vw,24px);transition:opacity .9s ease,transform .9s ease}
+.hp img.out{opacity:0;transform:scale(1.05)}
+.hp.m{transform:rotateY(-14deg) rotateX(7deg) rotateZ(2deg);z-index:2}
+.hp.l{margin-left:calc(var(--w)*-1.6);top:11%;transform:rotateY(28deg) rotateX(8deg) rotateZ(-7deg) scale(.84);animation-delay:-2s}
+.hp.r{margin-left:calc(var(--w)*.6);top:11%;transform:rotateY(-32deg) rotateX(8deg) rotateZ(7deg) scale(.84);animation-delay:-4s}
+@keyframes hfl{50%{translate:0 -14px}}
+.hc{position:absolute;z-index:3;background:rgba(255,255,255,.9);backdrop-filter:blur(10px);border-radius:16px;padding:10px 16px;font-size:13px;line-height:1.35;color:#4a4e63;text-align:left;box-shadow:0 14px 30px rgba(80,60,160,.18)}
+.hc b{display:block;font-size:18px;color:#0d1020;letter-spacing:-.02em}
+.hc.a{left:3%;top:9%}.hc.c{right:3%;bottom:14%}
+.hst{max-width:1100px;margin:26px auto 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;text-align:left}
+.hst div{background:#fff;border-radius:20px;padding:16px 18px;box-shadow:0 10px 30px rgba(30,30,80,.08);color:#4a4e63;font-size:14.5px;line-height:1.4}
+.hst b{display:block;font-size:24px;line-height:1.2;color:#0d1020;letter-spacing:-.03em}
+@media(max-width:600px){.hero .btns .btn{flex:1 1 0;padding:0 12px}.h3d{--w:min(38vw,170px);margin-top:28px}.hp.l{margin-left:calc(var(--w)*-1.36)}.hp.r{margin-left:calc(var(--w)*.36)}.hc{padding:7px 11px;font-size:11.5px;border-radius:13px}.hc b{font-size:14px}.hc.a{left:0;top:0}.hc.c{right:0;bottom:4%}.hst{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.hst div{padding:13px 14px;font-size:13.5px}.hst b{font-size:20px}}
 .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 26px;border-radius:3px;font-weight:600;text-decoration:none;font-size:16px;border:0}
 .btn svg{width:20px;height:20px}
@@ -162,7 +177,15 @@ footer ul a{text-decoration:none}footer ul a:hover{color:var(--gold)}
 @media(max-width:780px){.chead,.box .in{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}.cats{justify-content:flex-start}.rail .phone{width:180px}.rail .wide{width:300px}.rail .wide img{height:360px}}
 @media(max-width:600px){.row1{grid-template-columns:auto 1fr auto;padding:10px 0}.logo{grid-column:1;gap:9px}.logo b{font-size:21px}.logo small{font-size:9.5px;letter-spacing:.28em}.icons{grid-column:3}.icons a{width:40px;height:40px}.cats{gap:20px;font-size:14px}.fcols{grid-template-columns:minmax(0,1fr)}.hin p{font-size:16px}.btns .btn{flex:1 1 100%;justify-content:center}.trust div{font-size:13px;gap:8px;padding:14px 6px;flex-direction:column;text-align:center}.ctitle{padding-top:36px}.bar{padding:18px 0}.chip{padding:0 14px;font-size:13.5px}.grid{gap:30px 14px}.p h3{font-size:19px}.acts{grid-template-columns:minmax(0,1fr)}.qv{padding:0}.box{max-height:100vh;height:100%}.slide{padding:22px 56px 40px}.ga{width:42px;height:42px;font-size:24px}.ga.l{left:6px}.ga.r{right:6px}.box .in{padding:8px 18px 24px}.box h2{font-size:28px}.fbot{padding-bottom:86px}.ra.l{left:-2px}.ra.r{right:-2px}.inds button{padding:0 13px;font-size:13.5px}.steps .st{padding:22px 16px}.big{font-size:24px}}
 @media(max-width:440px){.grid{grid-template-columns:minmax(0,1fr)}.cfe{grid-template-columns:minmax(0,1fr)}.case{aspect-ratio:1/0.95}.case .phone{width:37%}}
-@media(prefers-reduced-motion:reduce){.track{animation:none}}
+.ctrack,.gtrack{perspective:900px}
+.cs .phone,.slide .phone{will-change:transform}
+.free{background:#14803c;color:#fff}
+.b.dl{background:#14803c;border-color:#14803c}.b.dl:hover{background:#0f6630}
+.note{color:var(--soft);font-size:13px;line-height:1.45;margin:9px 0 0}
+.btn.dl{background:#14803c;color:#fff}.btn.dl:hover{background:#0f6630}
+.chip i{font-style:normal;opacity:.7;margin-left:7px}
+@media(max-width:780px){.bar{display:block}.chips{display:grid;grid-template-columns:1fr 1fr;gap:10px}.chip{min-height:50px;border-radius:12px;font-weight:600;font-size:14.5px!important;padding:0 10px}.count{display:block;margin-top:14px;text-align:center}}
+@media(prefers-reduced-motion:reduce){.track,.hp{animation:none}}
 </style>
 </head>
 <body>
@@ -180,7 +203,7 @@ footer ul a{text-decoration:none}footer ul a:hover{color:var(--gold)}
 <a class="logo" href="#top" aria-label="Qureshi Software Hub"><img src="img/logo-icon.png" width="64" height="64" alt="Qureshi Software Hub logo"><span><b>Qureshi</b><small>SOFTWARE HUB</small></span></a>
 <div class="icons">
 <a class="srch" href="#software" aria-label="See software"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4" stroke-linecap="round"/></svg></a>
-<a class="btn blue hb" href="https://wa.me/923151088246?text=Assalam%20o%20Alaikum%2C%20I%20want%20a%20free%20demo" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Free demo</a>
+<a class="btn blue hb" href="https://wa.me/923212802606?text=Assalam%20o%20Alaikum%2C%20I%20want%20a%20free%20demo" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Free demo</a>
 <a class="btn blue hb" href="https://apps.qureshibrothers.digital">Login</a>
 </div></div>
 <nav class="cats" id="cats"></nav>
@@ -188,9 +211,17 @@ footer ul a{text-decoration:none}footer ul a:hover{color:var(--gold)}
 
 <main id="top">
 <section class="hero">
-<h1 class="sr">Your full business record, in one phone</h1>
-<p class="sr">Workshop, water supply, jewellery shop, school, committee, home budget, money transfer and customer chat. Easy software for every kind of work.</p>
-<picture><source media="(max-width:700px)" srcset="img/banner2-m.jpg"><img class="banner" src="img/banner2.jpg" width="2048" height="768" alt="Qureshi Software Hub: business management software for jewellers, water supply, school, mobile shop, silver store, death committee and more"></picture>
+<i class="bl b1"></i><i class="bl b2"></i><i class="bl b3"></i>
+<h1>Your full business.<br><span>In your phone.</span></h1>
+<p class="sub">Easy software for shops, clinics, restaurants, schools and homes. See a free demo first, then buy.</p>
+<div class="btns"><a class="btn hgo" href="https://wa.me/923212802606?text=Assalam%20o%20Alaikum%2C%20I%20want%20a%20free%20demo" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Free demo</a><a class="btn hlo" href="https://apps.qureshibrothers.digital">Login</a></div>
+<div class="h3d" aria-hidden="true">
+<div class="hp l" data-im="silver1,clinic1,water1"><img src="img/silver1.jpg" alt=""></div>
+<div class="hp r" data-im="rest1,jewel1,qazan1"><img src="img/rest1.jpg" alt=""></div>
+<div class="hp m" data-im="mshop1,clinic4,rest5"><img src="img/mshop1.jpg" alt="" fetchpriority="high"></div>
+<div class="hc a"><b>Free demo</b>see it before you buy</div><div class="hc c"><b>Your own logo</b>and shop name on the app</div>
+</div>
+<div class="hst"><div><b id="hn">16</b>ready software</div><div><b>Free</b>demo before you buy</div><div><b>3</b>languages: Urdu, Roman, English</div><div><b>WhatsApp</b>help when you need it</div></div>
 </section>
 
 
@@ -198,10 +229,10 @@ footer ul a{text-decoration:none}footer ul a:hover{color:var(--gold)}
 <div class="ctitle"><h2>Our Software</h2><p>Tap any card to see all photos of that app</p></div>
 <div class="bar">
 <div class="chips" role="group" aria-label="Filter">
-<button class="chip" data-f="all" aria-pressed="true">All</button>
-<button class="chip" data-f="shop" aria-pressed="false">Shops and business</button>
-<button class="chip" data-f="org" aria-pressed="false">Schools and committees</button>
-<button class="chip" data-f="home" aria-pressed="false">Home</button>
+<button class="chip" data-f="all" aria-pressed="true">All software<i></i></button>
+<button class="chip" data-f="shop" aria-pressed="false">Shops<i></i></button>
+<button class="chip" data-f="org" aria-pressed="false">School, committee<i></i></button>
+<button class="chip" data-f="home" aria-pressed="false">Home use<i></i></button>
 </div><span class="count" id="count"></span></div>
 <div class="grid" id="grid"></div>
 </section>
@@ -243,11 +274,11 @@ footer ul a{text-decoration:none}footer ul a:hover{color:var(--gold)}
 
 <footer id="rabta"><div class="wrap">
 <div class="fcols">
-<div><h3>Contact</h3><div class="big">0315 1088246</div><ul style="margin-top:10px"><li>WhatsApp and call</li><li>Karachi, Pakistan</li><li><a href="https://g.page/r/CWJjAR2k5OIZECE/review" target="_blank" rel="noopener">Review us on Google ⭐</a></li></ul></div>
+<div><h3>Contact</h3><div class="big">0321 2802606</div><ul style="margin-top:10px"><li>WhatsApp and call</li><li>Karachi, Pakistan</li><li><a href="https://g.page/r/CWJjAR2k5OIZECE/review" target="_blank" rel="noopener">Review us on Google ⭐</a></li></ul></div>
 <div><h3>Software</h3><ul id="flist"></ul></div>
-<div><h3>Links</h3><ul><li><a href="#software">Our software</a></li><li><a href="#chat">Chat bot</a></li><li><a href="https://wa.me/923151088246" target="_blank" rel="noopener">Help</a></li></ul></div>
+<div><h3>Links</h3><ul><li><a href="#software">Our software</a></li><li><a href="#chat">Chat bot</a></li><li><a href="https://wa.me/923212802606" target="_blank" rel="noopener">Help</a></li></ul></div>
 <div><h3>Get your own software</h3><ul><li>Your work is not on the list? We will make new software for your work.</li></ul>
-<p><a class="btn gold" style="min-height:46px;padding:0 20px" href="https://wa.me/923151088246?text=I%20want%20software%20for%20my%20business" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Order Your Software</a></p></div>
+<p><a class="btn gold" style="min-height:46px;padding:0 20px" href="https://wa.me/923212802606?text=I%20want%20software%20for%20my%20business" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Order Your Software</a></p></div>
 </div>
 <div class="fbot"><span>&copy; 2026 Qureshi Software Hub</span><span>Names and amounts in photos are samples only</span></div>
 </div></footer>
@@ -258,40 +289,60 @@ footer ul a{text-decoration:none}footer ul a:hover{color:var(--gold)}
 <div class="in"><div><h2 id="qvt"></h2><div class="k" id="qk"></div><p id="qd"></p><div id="qa"></div></div><ul id="ql"></ul></div>
 </div></div>
 
-<a class="float" href="https://wa.me/923151088246" target="_blank" rel="noopener" aria-label="WhatsApp"><svg><use href="#wa"/></svg></a>
+<a class="float" href="https://wa.me/923212802606" target="_blank" rel="noopener" aria-label="WhatsApp"><svg><use href="#wa"/></svg></a>
 
 <script>
 {
-const wa=t=>'https://wa.me/923151088246?text='+encodeURIComponent(t);
+const wa=t=>'https://wa.me/923212802606?text='+encodeURIComponent(t);
 const items=[
 {id:'bike',g:'shop',n:'Bike Mechanic',k:'Billing app for workshops',img:['bike1','bike2','bike3','bike4','bike5','bike6','bike7','bike8','bike9','bike10','bike11','bike12'],d:'Bills by bike number, work and parts record, stock and credit. The mechanic can also enter by voice.',f:['Speak bike number, work and parts to enter them','Send bill on WhatsApp or print it','Parts stock, with alert when low','Old credit is added to the bill by itself','Scan parts with barcode','Owner section locked with PIN']},
 {id:'water',g:'shop',n:'Water Supply',k:'Bottles, Suzuki and RO plant',img:['water1','water2','water3','water4','water5','water6','water7','water8','water9','water10','water11'],d:'Full record of water supply: deliveries, customer accounts, Suzuki trips, plant water and profit for each work.',f:['Cash, credit and deliveries for today','Which customer has which bottles','Suzuki trips and RO plant record','Separate login for delivery boy','Order link for customers','Print receipt or send on WhatsApp']},
 {id:'jewel',g:'shop',n:'Jewelers Software',k:'Billing and stock for jewellery shops',img:['jewel1','jewel2','jewel3','jewel4','jewel5','jewel6','jewel7','jewel8','jewel9','jewel10','jewel11','jewel12','jewel13'],d:'Makes the bill by itself with the current gold rate: weight, wastage, making and old gold. Stock, karigar gold and customer accounts in one place.',f:['Auto price by tola and gram rate','Wastage, making and stone weight','Old gold exchange and discount','Tagged stock with photos','Karigar gold and making record','Customer account, receipt print, Urdu/English']},
-{id:'mobile',g:'shop',n:'Mobile Shop Manager',k:'Phone sales, installments and repair',img:['mobile1','mobile2','mobile3','mobile4','mobile5','mobile6','mobile7','mobile8','mobile9','mobile10','mobile11'],d:'Full record of a mobile shop: phone stock with IMEI, bills, installments, repair jobs and accessories, all in one app.',f:['Bill and stock with IMEI scan','Buy new and used phones','Installment plans and late payment reminders','Repair jobs, WhatsApp to customer','Accessories stock with low stock alert','Monthly profit report']},
+{id:'mobile',g:'shop',n:'Mobile Shop Manager',k:'Phone sales, installments and repair',img:['mshop1','mshop2','mshop3','mshop4','mshop5','mshop6','mshop7','mshop8','mshop9','mshop10','mshop11','mshop12'],d:'Full record of a mobile shop: phone stock with IMEI, bills, installments, repair jobs and accessories, all in one app.',f:['Bill and stock with IMEI scan','Used phones with seller name, CNIC and photo','Shopkeeper credit (udhaar) with pay-by date','Installment plans and late payment reminders','Repair jobs, WhatsApp to customer','Accessories stock with low stock alert','Monthly profit report']},
 {id:'school',g:'org',n:'School Management',k:'Fees, students and attendance',img:['school1','school2','school3','school4','school5','school6','school7','school8','school9','school10','school11','school12','school13','school14'],d:'Student records, fee vouchers, unpaid fees and teacher attendance. Separate login for admin and teachers.',f:['Full record of students and classes','Monthly fee vouchers in one click','Discount for brothers and sisters','List of paid and unpaid fees','Teacher attendance','Print student cards']},
 {id:'death',g:'org',n:'Death Committee',k:'Records for area committees',img:['death1','death2','death3','death4','death5','death6','death7','death8','death9','death10','death11','death12'],d:'Monthly member fees, unpaid amounts, funeral costs and total committee money, all in one place.',f:['Member list and monthly fees','See right away who has not paid','WhatsApp reminders to unpaid members','Record of deaths and costs','Loan and cash/bank record','Excel report and backup']},
-{id:'khata',g:'home',n:'Home Expense Manager',k:'Mera Khata: monthly home budget',img:['khata1','khata2','khata3','khata4','khata5','khata6','khata7','khata8','khata9','khata10','khata11','khata12','khata13','khata14','khata15','khata16'],d:'Salary, spending, loans, committee and bills in one place, so every month you know where the money went and how much is left.',f:['Income and spending with sub-categories','Cash, bank, JazzCash/Easypaisa and card','Loan record and WhatsApp reminders','Bills checklist and budget warning','Saving goals, like Umrah','Reports, Zakat calculator, PIN lock']},
-{id:'qaza',g:'home',n:'Qaza Namaz Tracker',k:'Track missed prayers and fasts',img:['qaza1','qaza2','qaza3','qaza4','qaza5','qaza6','qaza7','qaza8','qaza9','qaza10'],d:'Counts your missed prayers from the age of baligh till now. Enter the qaza you pray each day, and see how many are left and when you will finish.',f:['Auto count of total qaza by date (with calendar)','Separate count for each prayer, Fajr to Witr','Daily target and expected finish date','Missed fasts record','Reminder after prayer','Separate record for each family member, PIN lock and backup']},
+{id:'khata',g:'home',n:'Home Expense Manager',k:'Mera Khata: monthly home budget',img:['khata1','khata2','khata3','khata4','khata5','khata6','khata7','khata8','khata9','khata10','khata11','khata12','khata13','khata14','khata15','khata16','khata17'],d:'Salary, spending, loans, committee and bills in one place, so every month you know where the money went and how much is left.',f:['Income and spending with sub-categories','Cash, bank, JazzCash/Easypaisa and card','Committee record: date, amount and how you paid','Loan record and WhatsApp reminders','Bills checklist and budget warning','Saving goals, like Umrah','Reports, Zakat calculator, PIN lock']},
+{id:'qaza',g:'home',free:'https://apps.qureshibrothers.digital/?app=qn',tag:'Free',n:'Qaza Namaz Tracker',k:'Track missed prayers and fasts',img:['qazan1','qazan2','qazan3','qazan4','qazan5','qazan6','qazan7','qazan8','qazan9','qazan10'],d:'Counts your missed prayers from the age of baligh till now. Enter the qaza you pray each day, and see how many are left and when you will finish.',f:['Free for everyone','Auto count of total qaza by date of birth','Separate count for each prayer, Fajr to Isha','Prayer times, with azan when the app is open','Missed fasts record','Your own account: only you see your count']},
 {id:'money',g:'shop',n:'Money Transfer Manager',k:'Transfer profit and bank balance',img:['ep1','ep2','ep3','ep4','ep5','ep6','ep7','ep8','ep9','ep10','ep11'],d:'For shopkeepers who send customer money to mobile wallets. Keeps a record of every payment and works out the profit.',f:['New payment: name, number, amount, TID','Auto fee and profit','Profit today and total sent','Bank balance goes down by itself','WhatsApp slip for every payment','Old records and search']},
 {id:'pharmacy',g:'shop',n:'Pharmacy (Medical Store)',k:'Medicines, stock and expiry',img:['pharmacy1','pharmacy2','pharmacy3','pharmacy4','pharmacy5','pharmacy6','pharmacy7','pharmacy8','pharmacy9','pharmacy10','pharmacy11'],d:'Sell medicines by packet or loose tablet, keep batch and expiry, and see profit. Old batch is sold first.',f:['Fast bill: search medicine, formula or barcode','Batch and expiry, alert before expiry','Low stock and out of stock list','Supplier purchases and supplier credit','Customer credit (udhaar)','Reports with profit, print and WhatsApp bill']},
-{id:'restaurant',g:'shop',n:'Restaurant Management',k:'Orders, tables and kitchen',img:['restaurant1','restaurant2','restaurant3','restaurant4','restaurant5','restaurant6','restaurant7','restaurant8','restaurant9','restaurant10','restaurant11'],d:'Take dine-in, take away and delivery orders, manage tables and menu, and see daily sale by payment type.',f:['Dine-in, Take Away and Delivery orders','Tables: free, busy and bill due','KOT for kitchen and bill print','Menu items, categories and deals','Customer credit (udhaar)','Daily sale by Cash, JazzCash, EasyPaisa, Card']},
+{id:'restaurant',g:'shop',n:'Restaurant Management',k:'Orders, tables and kitchen',img:['rest1','rest2','rest3','rest4','rest5','rest6','rest7','rest8','rest9','rest10','rest11','rest12'],d:'Orders, tables, kitchen screen, stock, staff and riders in one app. See your real profit every day.',f:['Dine-in, Take Away and Delivery orders','Tables: free, busy and bill due','Kitchen screen, KOT and bill print','Separate login for cashier, waiter and kitchen','Stock and recipes, with low stock alert','Profit and loss, expenses and day close','Staff salary and rider cash','QR menu on every table']},
 {id:'salesstock',g:'shop',n:'Sales & Stock',k:'For any shop or store',img:['salesstock1','salesstock2','salesstock3','salesstock4','salesstock5','salesstock6','salesstock7','salesstock8','salesstock9','salesstock10','salesstock11'],d:'Sale bills, item stock, purchases, expenses and cash drawer for a general store, with branches.',f:['Sale bill with barcode','Items stock with low stock and expiry alert','Purchases and supplier credit','Customer credit with WhatsApp reminder','Expenses and daily cash drawer','Reports: sale, profit, payments']},
 {id:'tailor',g:'shop',n:'Tailor & Boutique',k:'Orders, measurements and delivery',img:['tailor1','tailor2','tailor3','tailor4','tailor5','tailor6','tailor7','tailor8','tailor9','tailor10'],d:'Book stitching orders with customer measurements, track delivery dates, balance and workers.',f:['New order with measurements','Order status: booked, cutting, stitching, ready','Delivery dates and late orders','Customer balance due','Workers (karigar) and their payments','Slip print and reports']},
 {id:'transport',g:'shop',n:'Transport Management',k:'Trips, vehicles and drivers',img:['transport1','transport2','transport3','transport4','transport5','transport6','transport7','transport8','transport9','transport10','transport11'],d:'Record every trip with company, vehicle and driver. See trip income, expenses, profit and money to receive.',f:['New trip with builty, route and rent','Company accounts and money to receive','Vehicles with profit for each','Driver advances and salary','Maintenance record','Monthly reports by expense and vehicle']},
+{id:'clinic',g:'shop',n:'Clinic Management',k:'Tokens, patients and prescriptions',img:['clinic1','clinic2','clinic3','clinic4','clinic5','clinic6','clinic7','clinic8','clinic9','clinic10','clinic11','clinic12','clinic13'],d:'Give tokens, keep every patient record, write the prescription and take the fee, all in one app.',f:['Token and queue for each doctor','Patient record with full history','Prescription print or WhatsApp, also in Urdu','Appointments and follow-up reminders','Fee, discount and balance due','Expenses, doctor share and reports']},
+{id:'silver',g:'shop',n:'Silver Jewellers',k:'Online store for silver jewellery',img:['silver1','silver2','silver3','silver4','silver5','silver6','silver7','silver8','silver9','silver10','silver11'],d:'Your own online silver store. Customers open your link, choose a piece and order. Prices change by themselves with the silver rate.',f:['Store link to share on WhatsApp','Price from weight and today\'s silver rate','Cart, sizes, finish and name engraving','Orders come to your app with status','Stock count and low stock list','Sale, discount code and gift box']},
 {id:'chat',g:'shop',n:'Customer Chat Manager',k:'Chat bot that replies by itself',tag:'In testing',img:['chat_clinic','chat_restaurant','chat_kitchen','chat_salon','chat_realestate','chat_school','chat_doctor','chat_pharmacy','chat_mobile','chat_bakery','chat_gym'],d:'Replies to customers by itself, books appointments and orders, and sends hard questions to the owner.',f:['Auto reply day and night','Clinic and doctor appointments','Restaurant orders and kitchen screen','Salon booking','Real estate and school questions','Pharmacy, bakery, gym and mobile shop','Hard questions sent to owner']}
 ];
 const inds=[['chat_clinic','Clinic'],['chat_doctor','Doctor'],['chat_restaurant','Restaurant'],['chat_kitchen','Kitchen screen'],['chat_salon','Salon'],['chat_realestate','Real Estate'],['chat_school','School'],['chat_pharmacy','Pharmacy'],['chat_mobile','Mobile Shop'],['chat_bakery','Bakery'],['chat_gym','Gym']];
 const ph=(src,alt,w)=>`<div class="phone${w?' wide':''}"><img src="img/${src}.jpg" alt="${alt}" loading="lazy"></div>`;
 document.getElementById('cats').innerHTML='<a href="#software">All Software</a>'+items.map(i=>`<a href="#software" data-go="${i.id}">${i.n}</a>`).join('')+'<a href="#rabta">Contact</a>';
 document.getElementById('flist').innerHTML=items.map(i=>`<li><a href="#software" data-go="${i.id}">${i.n}</a></li>`).join('');
-const grid=document.getElementById('grid'),count=document.getElementById('count');
+const qv=document.getElementById('qv'),grid=document.getElementById('grid'),count=document.getElementById('count');
 let filt='all';
-const card=i=>`<article class="p"><div class="case" data-q="${i.id}" role="button" tabindex="0" aria-label="See ${i.n} photos">${i.tag?`<span class="tag ${i.live?'live':''}">${i.tag}</span>`:''}<div class="ctrack">${i.img.map((s,n)=>`<div class="cs"><div class="phone"><img src="img/${s}.jpg" alt="${n?'':i.n+' app screen'}" loading="lazy"></div></div>`).join('')}</div>${i.img.length>1?'<button class="ca l" data-c="-1" aria-label="Previous photo" disabled>&#8249;</button><button class="ca r" data-c="1" aria-label="Next photo">&#8250;</button>':''}<span class="nshot">1 / ${i.img.length}</span></div><h3>${i.n}</h3><div class="k">${i.k}</div><p class="d">${i.d}</p><div class="acts"><button class="b o" data-q="${i.id}">Photos</button><a class="b f" href="${wa('I want a demo of '+i.n)}" target="_blank" rel="noopener">Get demo</a></div></article>`;
-const cvis=new Set();
-const cio=('IntersectionObserver' in window)&&!matchMedia('(prefers-reduced-motion: reduce)').matches?new IntersectionObserver(es=>es.forEach(e=>{e.isIntersecting&&e.intersectionRatio>=.6?cvis.add(e.target):cvis.delete(e.target)}),{threshold:[0,.6]}):null;
-if(cio)setInterval(()=>{if(document.hidden||(typeof qv!=='undefined'&&qv.classList.contains('on')))return;cvis.forEach(t=>{if(!t.isConnected){cvis.delete(t);return}if(t._hover||Date.now()-(t._hold||0)<6000)return;const n=t.children.length;if(n<2)return;const k=Math.round(t.scrollLeft/t.clientWidth);t.scrollTo({left:(k+1>=n?0:k+1)*t.clientWidth,behavior:'smooth'})})},2600);
-const cupd=t=>{const c=t.parentNode,n=t.children.length,k=Math.round(t.scrollLeft/t.clientWidth);c.querySelector('.nshot').textContent=(k+1)+' / '+n;const a=c.querySelectorAll('.ca');if(a.length){a[0].disabled=k<=0;a[1].disabled=k>=n-1}};
-const render=()=>{const l=items.filter(i=>filt=='all'||i.g==filt);grid.innerHTML=l.map(card).join('');count.textContent=l.length+' software';grid.querySelectorAll('.ctrack').forEach(t=>{t.addEventListener('scroll',()=>cupd(t),{passive:true});['pointerdown','touchstart','wheel'].forEach(ev=>t.addEventListener(ev,()=>{t._hold=Date.now()},{passive:true}));t.parentNode.addEventListener('mouseenter',()=>t._hover=1);t.parentNode.addEventListener('mouseleave',()=>t._hover=0);if(cio)cio.observe(t)})};
+const FREE='<p class="note">Tap Download and make your free account. To keep the app on your phone, open the browser menu and choose <b>Add to Home screen</b>.</p>';
+const card=i=>`<article class="p"><div class="case" data-q="${i.id}" role="button" tabindex="0" aria-label="See ${i.n} photos">${i.tag?`<span class="tag ${i.free?'free':''}">${i.tag}</span>`:''}<div class="ctrack">${i.img.map((s,n)=>`<div class="cs"><div class="phone"><img src="img/${s}.jpg" alt="${n?'':i.n+' app screen'}" loading="lazy"></div></div>`).join('')}</div>${i.img.length>1?'<button class="ca l" data-c="-1" aria-label="Previous photo">&#8249;</button><button class="ca r" data-c="1" aria-label="Next photo">&#8250;</button>':''}<span class="nshot">1 / ${i.img.length}</span></div><h3>${i.n}</h3><div class="k">${i.k}</div><p class="d">${i.d}</p><div class="acts"><button class="b o" data-q="${i.id}">Photos</button>${i.free?`<a class="b f dl" href="${i.free}" target="_blank" rel="noopener">Download</a>`:`<a class="b f" href="${wa('I want a demo of '+i.n)}" target="_blank" rel="noopener">Get demo</a>`}</div>${i.free?FREE:''}</article>`;
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,HOV=matchMedia('(hover:hover)').matches;
+/* one slider for cards and for the big window: own timer, 3D turn, endless loop (first photo is copied at the end) */
+const slider=(t,upd,busy)=>{const n=t.children.length;let tm=0,hold=0,hov=false,on=false,raf=0,sx=0,sy=0;
+ if(n>1){const c=t.children[0].cloneNode(true);c.setAttribute('aria-hidden','true');t.append(c)}
+ const W=()=>t.clientWidth||1,at=()=>Math.round(t.scrollLeft/W());
+ const fx=()=>{raf=0;const x=t.scrollLeft/W();if(!RM)[...t.children].forEach((s,i)=>{const o=Math.max(-1,Math.min(1,i-x)),p=s.firstElementChild;p.style.transform=o?`rotateY(${-50*o}deg) scale(${1-.2*Math.abs(o)})`:''});upd(at()%n,n)};
+ const jump=k=>t.scrollTo({left:k*W(),behavior:'instant'});
+ const ready=k=>{for(let j=1;j<3;j++){const m=t.children[(k+j)%n].querySelector('img');m.loading='eager'}return t.children[(k+1)%n].querySelector('img').complete};
+ const go=d=>{let k=at();if(d>0&&k>=n){jump(0);k=0}if(d<0&&k<=0){jump(n);k=n}t.scrollTo({left:(k+d)*W(),behavior:RM?'instant':'smooth'})};
+ const loop=()=>{clearTimeout(tm);if(!on||n<2||RM)return;const w=hold-Date.now(),ok=!document.hidden&&!hov&&w<=0&&!(busy&&busy())&&ready(at()%n);if(ok)go(1);tm=setTimeout(loop,ok?2300:250)};
+ t.addEventListener('scroll',()=>{if(n>1&&t.scrollLeft>=n*W()-1)jump(0);if(!raf)raf=requestAnimationFrame(fx)},{passive:true});
+ t.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+ t.addEventListener('touchmove',e=>{const a=Math.abs(e.touches[0].clientX-sx),b=Math.abs(e.touches[0].clientY-sy);if(a>8&&a>b)hold=Date.now()+3000},{passive:true});
+ if(HOV){t.parentNode.onmouseenter=()=>hov=true;t.parentNode.onmouseleave=()=>hov=false}
+ fx();
+ return{go:d=>{hold=Date.now()+4000;go(d)},start:()=>{if(on)return;on=true;ready(at()%n);tm=setTimeout(loop,700)},stop:()=>{on=false;clearTimeout(tm)}}};
+const sl=new Map();
+const cio='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{const x=sl.get(e.target);if(x)e.isIntersecting&&e.intersectionRatio>=.3?x.start():x.stop()}),{threshold:[0,.3]}):null;
+const render=()=>{const l=items.filter(i=>filt=='all'||i.g==filt);if(cio)cio.disconnect();sl.forEach(x=>x.stop());sl.clear();grid.innerHTML=l.map(card).join('');count.textContent='Showing '+l.length+' of '+items.length+' software';grid.querySelectorAll('.ctrack').forEach(t=>{const no=t.parentNode.querySelector('.nshot');sl.set(t,slider(t,(k,n)=>{no.textContent=(k+1)+' / '+n},()=>qv.classList.contains('on')));if(cio)cio.observe(t)})};
+document.querySelectorAll('.chip').forEach(c=>c.lastElementChild.textContent=c.dataset.f=='all'?items.length:items.filter(i=>i.g==c.dataset.f).length);
+document.getElementById('hn').textContent=items.filter(i=>i.id!='chat').length;
+document.querySelectorAll('.hp').forEach((h,n)=>{const L=h.dataset.im.split(',');let k=0;if(RM)return;setTimeout(()=>setInterval(()=>{if(document.hidden)return;const m=new Image();m.alt='';m.onload=()=>{const o=h.querySelector('img:not(.out)');h.prepend(m);o.classList.add('out');setTimeout(()=>o.remove(),950)};k=(k+1)%L.length;m.src='img/'+L[k]+'.jpg'},4200),n*1400)});
 render();
 document.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>{filt=c.dataset.f;document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===c));render()}));
 const rail=document.getElementById('rail'),ib=document.getElementById('inds');
@@ -305,20 +356,17 @@ rn.addEventListener('click',()=>rail.scrollBy({left:rstep(),behavior:'smooth'}))
 rail.addEventListener('scroll',rupd,{passive:true});window.addEventListener('resize',rupd);
 ib.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ib.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));const v=b.dataset.i,all=v=='all';[...rail.children].forEach(f=>f.hidden=!all&&f.id!='r_'+v);rail.classList.toggle('one',!all);rail.scrollLeft=0;rp.hidden=rn.hidden=!all;rupd()});
 rupd();
-const qv=document.getElementById('qv'),gt=document.getElementById('gt'),gc=document.getElementById('gc'),gp=document.getElementById('gp'),gn=document.getElementById('gn');
-let gi=0,gnum=0;
-const gupd=()=>{gc.textContent=(gi+1)+' / '+gnum;gp.disabled=gi<=0;gn.disabled=gi>=gnum-1;gp.hidden=gn.hidden=gc.hidden=gnum<2};
-const gto=n=>{gi=Math.max(0,Math.min(gnum-1,n));gt.scrollTo({left:gi*gt.clientWidth,behavior:'smooth'});gupd()};
-gt.addEventListener('scroll',()=>{const n=Math.round(gt.scrollLeft/gt.clientWidth);if(n!==gi){gi=n;gupd()}},{passive:true});
-const open=id=>{const i=items.find(x=>x.id==id);if(!i)return;gt.innerHTML=i.img.map(s=>`<div class="slide">${ph(s,i.n+' screen',false)}</div>`).join('');gnum=i.img.length;gi=0;qv.classList.add('on');qv.querySelector('.box').scrollTop=0;gt.scrollLeft=0;gupd();document.getElementById('qvt').textContent=i.n;document.getElementById('qk').textContent=i.k;document.getElementById('qd').textContent=i.d;document.getElementById('ql').innerHTML=i.f.map(x=>`<li>${x}</li>`).join('');document.getElementById('qa').innerHTML=`<a class="btn gold" href="${wa('Please tell me about '+i.n)}" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Ask on WhatsApp</a>`;qv.classList.add('on');document.getElementById('qx').focus()};
-const close=()=>qv.classList.remove('on');
-grid.addEventListener('click',e=>{const c=e.target.closest('.ca');if(c){e.stopPropagation();const t=c.parentNode.querySelector('.ctrack');t.scrollBy({left:c.dataset.c*t.clientWidth,behavior:'smooth'});return}const b=e.target.closest('[data-q]');if(b)open(b.dataset.q)});
+const gt=document.getElementById('gt'),gc=document.getElementById('gc'),gp=document.getElementById('gp'),gn=document.getElementById('gn');
+let gs=null,gt2=gt;
+const open=id=>{const i=items.find(x=>x.id==id);if(!i)return;if(gs)gs.stop();const nt=gt2.cloneNode(false);gt2.replaceWith(nt);gt2=nt;nt.innerHTML=i.img.map(s=>`<div class="slide">${ph(s,i.n+' screen',false)}</div>`).join('');qv.classList.add('on');qv.querySelector('.box').scrollTop=0;gs=slider(nt,(k,n)=>{gc.textContent=(k+1)+' / '+n});gp.hidden=gn.hidden=gc.hidden=i.img.length<2;gs.start();document.getElementById('qvt').textContent=i.n;document.getElementById('qk').textContent=i.k;document.getElementById('qd').textContent=i.d;document.getElementById('ql').innerHTML=i.f.map(x=>`<li>${x}</li>`).join('');document.getElementById('qa').innerHTML=i.free?`<a class="btn dl" href="${i.free}" target="_blank" rel="noopener">Free Download</a>${FREE}`:`<a class="btn gold" href="${wa('Please tell me about '+i.n)}" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Ask on WhatsApp</a>`;document.getElementById('qx').focus()};
+const close=()=>{qv.classList.remove('on');if(gs)gs.stop()};
+grid.addEventListener('click',e=>{const c=e.target.closest('.ca');if(c){e.stopPropagation();sl.get(c.parentNode.querySelector('.ctrack')).go(+c.dataset.c);return}const b=e.target.closest('[data-q]');if(b)open(b.dataset.q)});
 grid.addEventListener('keydown',e=>{if(e.key=='Enter'){const b=e.target.closest('[data-q]');if(b)open(b.dataset.q)}});
 document.getElementById('qx').addEventListener('click',close);
 qv.addEventListener('click',e=>{if(e.target===qv)close()});
-gp.addEventListener('click',()=>gto(gi-1));
-gn.addEventListener('click',()=>gto(gi+1));
-document.addEventListener('keydown',e=>{if(!qv.classList.contains('on'))return;if(e.key=='Escape')close();if(e.key=='ArrowRight')gto(gi+1);if(e.key=='ArrowLeft')gto(gi-1)});
+gp.addEventListener('click',()=>gs.go(-1));
+gn.addEventListener('click',()=>gs.go(1));
+document.addEventListener('keydown',e=>{if(!qv.classList.contains('on'))return;if(e.key=='Escape')close();if(e.key=='ArrowRight')gs.go(1);if(e.key=='ArrowLeft')gs.go(-1)});
 document.addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(!a)return;const g=a.dataset.go;setTimeout(()=>g=='chat'?document.getElementById('chat').scrollIntoView():open(g),350)});
 }
 </script>
