@@ -234,6 +234,15 @@ footer h3{color:#0d1020;font-size:18px}footer ul a:hover{color:#7c3aed}
 .vp.on{display:flex}
 .vw{--vw:min(calc(100vw - 20px),calc((100vh - 76px)*9/16),460px);width:var(--vw)}
 @supports(height:1dvh){.vw{--vw:min(calc(100vw - 20px),calc((100dvh - 76px)*9/16),460px)}}
+.vp.hw .vw{--vw:min(calc(100vw - 20px),calc((100vh - 134px)*9/16),460px)}
+@supports(height:1dvh){.vp.hw .vw{--vw:min(calc(100vw - 20px),calc((100dvh - 134px)*9/16),460px)}}
+.vwa{display:none;align-items:center;justify-content:center;gap:9px;height:48px;margin-top:10px;border-radius:14px;background:#25d366;color:#06301a;font-weight:700;font-size:15.5px;text-decoration:none;white-space:nowrap}.vwa svg{width:20px;height:20px;fill:currentColor;flex:none}.vp.hw .vwa{display:flex}
+.intro{display:flex;align-items:center;gap:18px;width:min(100%,470px);margin:26px auto 0;padding:12px;border:0;border-radius:24px;background:#fff;box-shadow:0 18px 44px rgba(80,60,160,.2);text-align:left;color:#0d1020;font:inherit;cursor:pointer}
+.intro .it{position:relative;flex:none;width:104px;aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:#e9e4ff}.intro .it img{display:block;width:100%;height:100%;object-fit:cover}
+.intro .it i{position:absolute;inset:0;margin:auto;width:50px;height:50px;border-radius:50%;background:var(--g3d);display:grid;place-items:center;box-shadow:0 0 0 6px rgba(255,255,255,.55)}.intro svg{width:22px;height:22px;fill:#fff}
+.intro h2{font-size:clamp(20px,5.4vw,25px);line-height:1.18;margin:0 0 14px}
+.intro .ib{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 18px;border-radius:12px;background:#0d1020;color:#fff;font-weight:600;font-size:14.5px}.intro .ib svg{width:15px;height:15px}
+.intro:focus-visible{outline:3px solid #a855f7;outline-offset:3px}
 .vh{display:flex;align-items:center;justify-content:space-between;gap:12px;height:46px;margin-bottom:8px;color:#fff;font-weight:700;font-size:16px}
 .vx{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#0d1020;font-size:26px;line-height:1;cursor:pointer}
 .vf{aspect-ratio:9/16;background:#000;border-radius:16px;overflow:hidden}.vf iframe{display:block;width:100%;height:100%;border:0}
@@ -267,6 +276,7 @@ footer h3{color:#0d1020;font-size:18px}footer ul a:hover{color:#7c3aed}
 <h1>Your full business.<br><span>In your phone.</span></h1>
 <p class="sub">Easy software for shops, clinics, restaurants, schools and homes. See a free demo first, then buy.</p>
 <div class="btns"><a class="btn hgo" href="https://wa.me/923212802606?text=Assalam%20o%20Alaikum%2C%20I%20want%20a%20free%20demo" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Free demo</a><a class="btn hlo" href="https://apps.qureshibrothers.digital">Login</a></div>
+<div class="intro" id="intro" role="button" tabindex="0" aria-labelledby="introh"><span class="it"><img src="img/taaruf.jpg" width="360" height="640" alt=""><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4.5v15l12-7.5z"/></svg></i></span><span><h2 id="introh">Qureshi Software Hub ka taaruf</h2><span class="ib"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>Watch video</span></span></div>
 <div class="h3d" aria-hidden="true">
 <div class="hp l" data-im="silver1,clinic1,water1"><img src="img/silver1.jpg" alt=""></div>
 <div class="hp r" data-im="rest1,jewel1,qazan1"><img src="img/rest1.jpg" alt=""></div>
@@ -335,7 +345,7 @@ footer h3{color:#0d1020;font-size:18px}footer ul a:hover{color:#7c3aed}
 <div class="fbot"><span>&copy; 2026 Qureshi Software Hub</span><span>Names and amounts in photos are samples only</span></div>
 </div></footer>
 
-<div class="vp" id="vp" role="dialog" aria-modal="true" aria-labelledby="vt"><div class="vw"><div class="vh"><span id="vt"></span><button class="vx" id="vx" aria-label="Close video">&times;</button></div><div class="vf" id="vf"></div></div></div>
+<div class="vp" id="vp" role="dialog" aria-modal="true" aria-labelledby="vt"><div class="vw"><div class="vh"><span id="vt"></span><button class="vx" id="vx" aria-label="Close video">&times;</button></div><div class="vf" id="vf"></div><a class="vwa" id="vwa" href="https://wa.me/923212802606" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>WhatsApp 0321-2802606</a></div></div>
 <div class="qv" id="qv" role="dialog" aria-modal="true" aria-labelledby="qvt"><div class="box">
 <button class="x" id="qx" aria-label="Close">&times;</button>
 <div class="gal"><div class="gtrack" id="gt"></div><button class="ga l" id="gp" aria-label="Previous photo">&#8249;</button><button class="ga r" id="gn" aria-label="Next photo">&#8250;</button><div class="gc" id="gc"></div></div>
@@ -349,6 +359,7 @@ footer h3{color:#0d1020;font-size:18px}footer ul a:hover{color:#7c3aed}
 const wa=t=>'https://wa.me/923212802606?text='+encodeURIComponent(t);
 /* APP VIDEOS: to add one, write a new line here -> app id (same id as in the items list below): 'YouTube embed link' */
 const videos={
+intro:'https://www.youtube.com/embed/O3K3KO18HCc', // home page: Qureshi Software Hub ka taaruf
 mobile:'https://www.youtube.com/embed/fF7a5jV3Dcs',
 bike:'https://www.youtube.com/embed/xIuG_2q-KrE',
 tailor:'https://www.youtube.com/embed/HnZh5lbrDRI',
@@ -427,9 +438,10 @@ const close=()=>{qv.classList.remove('on');if(gs)gs.stop()};
 grid.addEventListener('click',e=>{const c=e.target.closest('.ca');if(c){e.stopPropagation();sl.get(c.parentNode.querySelector('.ctrack')).go(+c.dataset.c);return}const b=e.target.closest('[data-q]');if(b)open(b.dataset.q)});
 /* video popup: the YouTube player is made on press and removed on close, so nothing loads before and the sound stops */
 const vp=document.getElementById('vp'),vf=document.getElementById('vf'),vx=document.getElementById('vx');let vb=null;
-const vopen=(id,b)=>{const i=items.find(x=>x.id==id);if(!i||!videos[id])return;vb=b;document.getElementById('vt').textContent=i.n;const f=document.createElement('iframe');f.title=i.n+' video';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';f.src=videos[id]+'?autoplay=1&playsinline=1&rel=0';vf.replaceChildren(f);vp.classList.add('on');document.documentElement.style.overflow='hidden';vx.focus()};
+const vopen=(id,b)=>{const i=id=='intro'?{n:'Qureshi Software Hub ka taaruf'}:items.find(x=>x.id==id);if(!i||!videos[id])return;vb=b;const w=id=='intro'?wa('I want to know about your software'):i.cta?ask(i):'';vp.classList.toggle('hw',!!w);if(w)document.getElementById('vwa').href=w;document.getElementById('vt').textContent=i.n;const f=document.createElement('iframe');f.title=i.n+' video';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';f.src=videos[id]+'?autoplay=1&playsinline=1&rel=0';vf.replaceChildren(f);vp.classList.add('on');document.documentElement.style.overflow='hidden';vx.focus()};
 const vclose=()=>{if(!vp.classList.contains('on'))return;vf.replaceChildren();vp.classList.remove('on');document.documentElement.style.overflow='';if(vb)vb.focus({preventScroll:true})};
 grid.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)vopen(b.dataset.v,b)});
+const intro=document.getElementById('intro');intro.onclick=()=>vopen('intro',intro);intro.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();vopen('intro',intro)}};
 vx.onclick=vclose;vp.addEventListener('click',e=>{if(e.target===vp)vclose()});
 document.addEventListener('keydown',e=>{if(e.key=='Escape')vclose()});
 grid.addEventListener('keydown',e=>{if(e.key=='Enter'){const b=e.target.closest('[data-q]');if(b)open(b.dataset.q)}});
