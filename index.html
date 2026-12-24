@@ -226,6 +226,17 @@ footer h3{color:#0d1020;font-size:18px}footer ul a:hover{color:#7c3aed}
 .box{border-radius:26px;background:#fff}.box li::before{border-radius:3px;background:var(--g3)}
 .chip:focus-visible,.b:focus-visible,.btn:focus-visible,.ca:focus-visible,.x:focus-visible{outline:3px solid #a855f7;outline-offset:2px}
 @media(max-width:600px){.icons a.hb.blue{border-radius:10px}.box{border-radius:0}.p{padding-bottom:18px}}
+/* video popup (9:16) */
+.b.v{grid-column:1/-1;border:0;background:#0d1020;color:#fff}.b.v:hover{background:#252a45}
+.b.v svg{width:16px;height:16px;fill:currentColor;flex:none}
+.vp{position:fixed;inset:0;z-index:40;background:rgba(8,9,20,.88);display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:10px}
+.vp.on{display:flex}
+.vw{--vw:min(calc(100vw - 20px),calc((100vh - 76px)*9/16),460px);width:var(--vw)}
+@supports(height:1dvh){.vw{--vw:min(calc(100vw - 20px),calc((100dvh - 76px)*9/16),460px)}}
+.vh{display:flex;align-items:center;justify-content:space-between;gap:12px;height:46px;margin-bottom:8px;color:#fff;font-weight:700;font-size:16px}
+.vx{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#0d1020;font-size:26px;line-height:1;cursor:pointer}
+.vf{aspect-ratio:9/16;background:#000;border-radius:16px;overflow:hidden}.vf iframe{display:block;width:100%;height:100%;border:0}
+.vx:focus-visible{outline:3px solid #a855f7;outline-offset:2px}
 </style>
 </head>
 <body>
@@ -323,6 +334,7 @@ footer h3{color:#0d1020;font-size:18px}footer ul a:hover{color:#7c3aed}
 <div class="fbot"><span>&copy; 2026 Qureshi Software Hub</span><span>Names and amounts in photos are samples only</span></div>
 </div></footer>
 
+<div class="vp" id="vp" role="dialog" aria-modal="true" aria-labelledby="vt"><div class="vw"><div class="vh"><span id="vt"></span><button class="vx" id="vx" aria-label="Close video">&times;</button></div><div class="vf" id="vf"></div></div></div>
 <div class="qv" id="qv" role="dialog" aria-modal="true" aria-labelledby="qvt"><div class="box">
 <button class="x" id="qx" aria-label="Close">&times;</button>
 <div class="gal"><div class="gtrack" id="gt"></div><button class="ga l" id="gp" aria-label="Previous photo">&#8249;</button><button class="ga r" id="gn" aria-label="Next photo">&#8250;</button><div class="gc" id="gc"></div></div>
@@ -334,6 +346,14 @@ footer h3{color:#0d1020;font-size:18px}footer ul a:hover{color:#7c3aed}
 <script>
 {
 const wa=t=>'https://wa.me/923212802606?text='+encodeURIComponent(t);
+/* APP VIDEOS: to add one, write a new line here -> app id (same id as in the items list below): 'YouTube embed link' */
+const videos={
+mobile:'https://www.youtube.com/embed/fF7a5jV3Dcs',
+bike:'https://www.youtube.com/embed/xIuG_2q-KrE',
+tailor:'https://www.youtube.com/embed/HnZh5lbrDRI',
+restaurant:'https://www.youtube.com/embed/DRD8-1rCLzI',
+qaza:'https://www.youtube.com/embed/5Y_EQM9z98c',
+};
 const items=[
 {id:'bike',g:'shop',n:'Bike Mechanic',k:'Billing app for workshops',img:['bike1','bike2','bike3','bike4','bike5','bike6','bike7','bike8','bike9','bike10','bike11','bike12'],d:'Bills by bike number, work and parts record, stock and credit. The mechanic can also enter by voice.',f:['Speak bike number, work and parts to enter them','Send bill on WhatsApp or print it','Parts stock, with alert when low','Old credit is added to the bill by itself','Scan parts with barcode','Owner section locked with PIN']},
 {id:'water',g:'shop',n:'Water Supply',k:'Bottles, Suzuki and RO plant',img:['water1','water2','water3','water4','water5','water6','water7','water8','water9','water10','water11'],d:'Full record of water supply: deliveries, customer accounts, Suzuki trips, plant water and profit for each work.',f:['Cash, credit and deliveries for today','Which customer has which bottles','Suzuki trips and RO plant record','Separate login for delivery boy','Order link for customers','Print receipt or send on WhatsApp']},
@@ -360,7 +380,7 @@ document.getElementById('flist').innerHTML=items.map(i=>`<li><a href="#software"
 const qv=document.getElementById('qv'),grid=document.getElementById('grid'),count=document.getElementById('count');
 let filt='all';
 const FREE='<p class="note">Tap Download and make your free account. To keep the app on your phone, open the browser menu and choose <b>Add to Home screen</b>.</p>';
-const card=i=>`<article class="p"><div class="case" data-q="${i.id}" role="button" tabindex="0" aria-label="See ${i.n} photos">${i.tag?`<span class="tag ${i.free?'free':''}">${i.tag}</span>`:''}<div class="ctrack">${i.img.map((s,n)=>`<div class="cs"><div class="phone"><img src="img/${s}.jpg" alt="${n?'':i.n+' app screen'}" loading="lazy"></div></div>`).join('')}</div>${i.img.length>1?'<button class="ca l" data-c="-1" aria-label="Previous photo">&#8249;</button><button class="ca r" data-c="1" aria-label="Next photo">&#8250;</button>':''}<span class="nshot">1 / ${i.img.length}</span></div><h3>${i.n}</h3><div class="k">${i.k}</div><p class="d">${i.d}</p><div class="acts"><button class="b o" data-q="${i.id}">Photos</button>${i.free?`<a class="b f dl" href="${i.free}" target="_blank" rel="noopener">Download</a>`:`<a class="b f" href="${wa('I want a demo of '+i.n)}" target="_blank" rel="noopener">Get demo</a>`}</div>${i.free?FREE:''}</article>`;
+const card=i=>`<article class="p"><div class="case" data-q="${i.id}" role="button" tabindex="0" aria-label="See ${i.n} photos">${i.tag?`<span class="tag ${i.free?'free':''}">${i.tag}</span>`:''}<div class="ctrack">${i.img.map((s,n)=>`<div class="cs"><div class="phone"><img src="img/${s}.jpg" alt="${n?'':i.n+' app screen'}" loading="lazy"></div></div>`).join('')}</div>${i.img.length>1?'<button class="ca l" data-c="-1" aria-label="Previous photo">&#8249;</button><button class="ca r" data-c="1" aria-label="Next photo">&#8250;</button>':''}<span class="nshot">1 / ${i.img.length}</span></div><h3>${i.n}</h3><div class="k">${i.k}</div><p class="d">${i.d}</p><div class="acts"><button class="b o" data-q="${i.id}">Photos</button>${i.free?`<a class="b f dl" href="${i.free}" target="_blank" rel="noopener">Download</a>`:`<a class="b f" href="${wa('I want a demo of '+i.n)}" target="_blank" rel="noopener">Get demo</a>`}${videos[i.id]?`<button class="b v" data-v="${i.id}" aria-label="Watch ${i.n} video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>Watch video</button>`:''}</div>${i.free?FREE:''}</article>`;
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,HOV=matchMedia('(hover:hover)').matches;
 /* one slider for cards and for the big window: own timer, 3D turn, endless loop (first photo is copied at the end) */
 const slider=(t,upd,busy)=>{const n=t.children.length;let tm=0,hold=0,hov=false,on=false,raf=0,sx=0,sy=0;
@@ -401,6 +421,13 @@ let gs=null,gt2=gt;
 const open=id=>{const i=items.find(x=>x.id==id);if(!i)return;if(gs)gs.stop();const nt=gt2.cloneNode(false);gt2.replaceWith(nt);gt2=nt;nt.innerHTML=i.img.map(s=>`<div class="slide">${ph(s,i.n+' screen',false)}</div>`).join('');qv.classList.add('on');qv.querySelector('.box').scrollTop=0;gs=slider(nt,(k,n)=>{gc.textContent=(k+1)+' / '+n});gp.hidden=gn.hidden=gc.hidden=i.img.length<2;gs.start();document.getElementById('qvt').textContent=i.n;document.getElementById('qk').textContent=i.k;document.getElementById('qd').textContent=i.d;document.getElementById('ql').innerHTML=i.f.map(x=>`<li>${x}</li>`).join('');document.getElementById('qa').innerHTML=i.free?`<a class="btn dl" href="${i.free}" target="_blank" rel="noopener">Free Download</a>${FREE}`:`<a class="btn gold" href="${wa('Please tell me about '+i.n)}" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Ask on WhatsApp</a>`;document.getElementById('qx').focus()};
 const close=()=>{qv.classList.remove('on');if(gs)gs.stop()};
 grid.addEventListener('click',e=>{const c=e.target.closest('.ca');if(c){e.stopPropagation();sl.get(c.parentNode.querySelector('.ctrack')).go(+c.dataset.c);return}const b=e.target.closest('[data-q]');if(b)open(b.dataset.q)});
+/* video popup: the YouTube player is made on press and removed on close, so nothing loads before and the sound stops */
+const vp=document.getElementById('vp'),vf=document.getElementById('vf'),vx=document.getElementById('vx');let vb=null;
+const vopen=(id,b)=>{const i=items.find(x=>x.id==id);if(!i||!videos[id])return;vb=b;document.getElementById('vt').textContent=i.n;const f=document.createElement('iframe');f.title=i.n+' video';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';f.src=videos[id]+'?autoplay=1&playsinline=1&rel=0';vf.replaceChildren(f);vp.classList.add('on');document.documentElement.style.overflow='hidden';vx.focus()};
+const vclose=()=>{if(!vp.classList.contains('on'))return;vf.replaceChildren();vp.classList.remove('on');document.documentElement.style.overflow='';if(vb)vb.focus({preventScroll:true})};
+grid.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)vopen(b.dataset.v,b)});
+vx.onclick=vclose;vp.addEventListener('click',e=>{if(e.target===vp)vclose()});
+document.addEventListener('keydown',e=>{if(e.key=='Escape')vclose()});
 grid.addEventListener('keydown',e=>{if(e.key=='Enter'){const b=e.target.closest('[data-q]');if(b)open(b.dataset.q)}});
 document.getElementById('qx').addEventListener('click',close);
 qv.addEventListener('click',e=>{if(e.target===qv)close()});
