@@ -245,7 +245,7 @@ footer h3{color:#0d1020;font-size:18px}footer ul a:hover{color:#7c3aed}
 .intro:focus-visible{outline:3px solid #a855f7;outline-offset:3px}
 .vh{display:flex;align-items:center;justify-content:space-between;gap:12px;height:46px;margin-bottom:8px;color:#fff;font-weight:700;font-size:16px}
 .vx{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#0d1020;font-size:26px;line-height:1;cursor:pointer}
-.vf{aspect-ratio:9/16;background:#000;border-radius:16px;overflow:hidden}.vf iframe{display:block;width:100%;height:100%;border:0}
+.vf{aspect-ratio:9/16;background:#000;border-radius:16px;overflow:hidden}.vf iframe,.vf video{display:block;width:100%;height:100%;border:0}
 .vx:focus-visible{outline:3px solid #a855f7;outline-offset:2px}
 </style>
 </head>
@@ -357,7 +357,7 @@ footer h3{color:#0d1020;font-size:18px}footer ul a:hover{color:#7c3aed}
 <script>
 {
 const wa=t=>'https://wa.me/923212802606?text='+encodeURIComponent(t);
-/* APP VIDEOS: to add one, write a new line here -> app id (same id as in the items list below): 'YouTube embed link' */
+/* APP VIDEOS: a YouTube embed link, or 'video/xxx.mp4' (own file) until the YouTube one is ready. To add one, write a new line here -> app id (same id as in the items list below): 'YouTube embed link' */
 const videos={
 intro:'https://www.youtube.com/embed/O3K3KO18HCc', // home page: Our Software & Services
 mobile:'https://www.youtube.com/embed/fF7a5jV3Dcs',
@@ -368,6 +368,15 @@ qaza:'https://www.youtube.com/embed/5Y_EQM9z98c',
 rijal:'https://www.youtube.com/embed/1Sv9ZHQ7v-s',
 water:'https://www.youtube.com/embed/X6l1T2zVr8g',
 salesstock:'https://www.youtube.com/embed/irhN2pcofd0',
+jewel:'video/jewel.mp4',
+school:'video/school.mp4',
+death:'video/death.mp4',
+khata:'video/khata.mp4',
+money:'video/money.mp4',
+pharmacy:'video/pharmacy.mp4',
+transport:'video/transport.mp4',
+clinic:'video/clinic.mp4',
+silver:'video/silver.mp4',
 };
 const items=[
 {id:'bike',g:'shop',n:'Bike Mechanic',k:'Billing app for workshops',img:['bike1','bike2','bike3','bike4','bike5','bike6','bike7','bike8','bike9','bike10','bike11','bike12'],d:'Bills by bike number, work and parts record, stock and credit. The mechanic can also enter by voice.',f:['Speak bike number, work and parts to enter them','Send bill on WhatsApp or print it','Parts stock, with alert when low','Old credit is added to the bill by itself','Scan parts with barcode','Owner section locked with PIN']},
@@ -440,8 +449,8 @@ const close=()=>{qv.classList.remove('on');if(gs)gs.stop()};
 grid.addEventListener('click',e=>{const c=e.target.closest('.ca');if(c){e.stopPropagation();sl.get(c.parentNode.querySelector('.ctrack')).go(+c.dataset.c);return}const b=e.target.closest('[data-q]');if(b)open(b.dataset.q)});
 /* video popup: the YouTube player is made on press and removed on close, so nothing loads before and the sound stops */
 const vp=document.getElementById('vp'),vf=document.getElementById('vf'),vx=document.getElementById('vx');let vb=null;
-const vopen=(id,b)=>{const i=id=='intro'?{n:'Our Software & Services'}:items.find(x=>x.id==id);if(!i||!videos[id])return;vb=b;const w=id=='intro'?wa('I want to know about your software'):i.vwa?ask(i):'';vp.classList.toggle('hw',!!w);if(w)document.getElementById('vwa').href=w;document.getElementById('vt').textContent=i.n;const f=document.createElement('iframe');f.title=i.n+' video';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';f.src=videos[id]+'?autoplay=1&playsinline=1&rel=0';vf.replaceChildren(f);vp.classList.add('on');document.documentElement.style.overflow='hidden';vx.focus()};
-const vclose=()=>{if(!vp.classList.contains('on'))return;vf.replaceChildren();vp.classList.remove('on');document.documentElement.style.overflow='';if(vb)vb.focus({preventScroll:true})};
+const vopen=(id,b)=>{const i=id=='intro'?{n:'Our Software & Services'}:items.find(x=>x.id==id);if(!i||!videos[id])return;vb=b;const w=id=='intro'?wa('I want to know about your software'):i.vwa?ask(i):'';vp.classList.toggle('hw',!!w);if(w)document.getElementById('vwa').href=w;document.getElementById('vt').textContent=i.n;let f;if(videos[id].endsWith('.mp4')){f=document.createElement('video');f.controls=f.autoplay=f.playsInline=true;f.setAttribute('controlslist','nodownload');f.setAttribute('aria-label',i.n+' video');f.src=videos[id]}else{f=document.createElement('iframe');f.title=i.n+' video';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';f.src=videos[id]+'?autoplay=1&playsinline=1&rel=0';}vf.replaceChildren(f);vp.classList.add('on');document.documentElement.style.overflow='hidden';vx.focus()};
+const vclose=()=>{if(!vp.classList.contains('on'))return;const m=vf.querySelector('video');if(m){m.pause();m.removeAttribute('src');m.load()}vf.replaceChildren();vp.classList.remove('on');document.documentElement.style.overflow='';if(vb)vb.focus({preventScroll:true})};
 grid.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)vopen(b.dataset.v,b)});
 const intro=document.getElementById('intro');intro.onclick=()=>vopen('intro',intro);intro.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();vopen('intro',intro)}};
 vx.onclick=vclose;vp.addEventListener('click',e=>{if(e.target===vp)vclose()});
