@@ -147,6 +147,9 @@ footer ul a{text-decoration:none}footer ul a:hover{color:var(--gold)}
 .fbot{border-top:1px solid var(--line);padding:18px 0;font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 .qv{position:fixed;inset:0;z-index:20;background:rgba(10,14,13,.65);display:none;align-items:center;justify-content:center;padding:16px}
 .qv.on{display:flex}
+.ex{position:fixed;inset:0;z-index:60;background:rgba(10,14,30,.6);display:none;align-items:center;justify-content:center;padding:20px}.ex.on{display:flex}
+.exw{background:#fff;border-radius:18px;padding:26px 22px 22px;width:100%;max-width:340px;text-align:center;box-shadow:0 20px 60px rgba(13,16,32,.35)}.exw p{margin:0;font-size:18px;font-weight:700;color:var(--ink)}
+.exb{display:flex;gap:10px;margin-top:20px}.exb[hidden]{display:none}.exb button{flex:1;min-height:48px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink);font:inherit;font-weight:700;font-size:16px;cursor:pointer}.exb .exs{border:0;background:var(--em);color:#fff}
 .box{background:var(--bg);color:var(--ink);max-width:980px;width:100%;max-height:94vh;overflow:auto;position:relative}
 .gal{background:var(--stage);position:relative}
 .gtrack{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
@@ -362,6 +365,7 @@ footer h3{color:#0d1020;font-size:18px}footer ul a:hover{color:#7c3aed}
 </div></footer>
 
 <div class="vp" id="vp" role="dialog" aria-modal="true" aria-labelledby="vt"><div class="vw"><div class="vh"><span id="vt"></span><button class="vx" id="vx" aria-label="Close video">&times;</button></div><div class="vf" id="vf"></div><a class="vwa" id="vwa" href="https://wa.me/923212802606" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>WhatsApp 0321-2802606</a></div></div>
+<div class="ex" id="ex" role="alertdialog" aria-modal="true" aria-labelledby="exm"><div class="exw"><p id="exm" role="status">Do you want to exit the website?</p><div class="exb" id="exb"><button class="exs" id="exn">No, stay</button><button id="exy">Yes, exit</button></div></div></div>
 <div class="qv" id="qv" role="dialog" aria-modal="true" aria-labelledby="qvt"><div class="box">
 <button class="x" id="qx" aria-label="Close">&times;</button>
 <div class="gal"><div class="gtrack" id="gt"></div><button class="ga l" id="gp" aria-label="Previous photo">&#8249;</button><button class="ga r" id="gn" aria-label="Next photo">&#8250;</button><div class="gc" id="gc"></div></div>
@@ -424,12 +428,49 @@ const items=[
 ];
 const inds=[['chat_clinic','Clinic'],['chat_doctor','Doctor'],['chat_restaurant','Restaurant'],['chat_kitchen','Kitchen screen'],['chat_salon','Salon'],['chat_realestate','Real Estate'],['chat_school','School'],['chat_pharmacy','Pharmacy'],['chat_mobile','Mobile Shop'],['chat_bakery','Bakery'],['chat_gym','Gym']];
 const ph=(src,alt,w)=>`<div class="phone${w?' wide':''}"><img src="img/${src}.jpg" alt="${alt}" loading="lazy"></div>`;
+/* Phone ka Back button: har khuli cheez (menu, search, section, photos, video) ek qadam hai, Back usi tarteeb se band karta hai.
+   Aakhir mein page ke upar, phir "exit?" ka sawal. History: 0 = asli entry, 1 aur 2 = pehra, 3+ = khuli cheezein.
+   Nayi khirki banayein to kholte waqt navAdd('naam',band karne wala function), band karte waqt navDel('naam'). */
+let nd=(history.state&&history.state.d)||0,nl=[],nt=0;
+const ex=document.getElementById('ex');
+const npush=()=>{nd++;history.pushState({d:nd},'')};
+const arm=()=>{while(nd<2)npush()};
+const navDel=k=>{nl=nl.filter(x=>x.k!=k)};
+const navAdd=(k,undo)=>{arm();navDel(k);if(nd<3||nl.some(x=>x.d==nd))npush();nl.push({k,d:nd,undo})};
+const exShow=o=>{ex.classList.toggle('on',o);if(o){document.getElementById('exm').textContent='Do you want to exit the website?';document.getElementById('exb').hidden=false;document.getElementById('exn').focus()}};
+if(!history.state)history.replaceState({d:0},'');
+arm();
+addEventListener('popstate',e=>{
+if(!e.state){npush0();return}
+const d=e.state.d,back=d<nd;nd=d;if(!back)return;
+const shut=nl.filter(x=>x.d>d).reverse();nl=nl.filter(x=>x.d<=d);shut.forEach(x=>x.undo());
+if(shut.length)return;
+if(d>1){history.back();return}
+if(ex.classList.contains('on')){if(!nt)history.back();return}
+if(d==1&&scrollY>150)scrollTo({top:0,behavior:RM?'instant':'smooth'});else exShow(true)});
+/* pata khud badla gaya (#...): is entry ko bhi number de do */
+const npush0=()=>{nd++;history.replaceState({d:nd},'')};
+['click','keydown','pointerup'].forEach(t=>addEventListener(t,()=>{if(!ex.classList.contains('on'))arm()},true));
+const stay=()=>{exShow(false);arm()};
+document.getElementById('exn').onclick=stay;
+document.getElementById('exy').onclick=()=>{history.go(-(nd+1));
+/* peeche koi page na ho to browser khud band nahi karne deta: ek dafa Back ka kahein */
+nt=setTimeout(()=>{window.close();if(nd)history.go(-nd);document.getElementById('exm').textContent='Press Back one more time to close.';document.getElementById('exb').hidden=true},1200)};
+ex.addEventListener('click',e=>{if(e.target===ex){clearTimeout(nt);nt=0;stay()}});
+document.addEventListener('keydown',e=>{if(e.key=='Escape'&&ex.classList.contains('on'))stay()});
+history.scrollRestoration='manual';
+addEventListener('pagehide',()=>{clearTimeout(nt);nt=0;history.scrollRestoration='auto'});
+addEventListener('pageshow',e=>{if(e.persisted){history.scrollRestoration='manual';exShow(false)}});
+/* page ke andar wale link (#software, #chat): Back wapas usi jagah lata hai */
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const h=a.getAttribute('href').slice(1);e.preventDefault();
+if(h=='top'){nl=[];if(term){fi.value='';fx.hidden=true;fgo()}scrollTo({top:0});return}
+const el=document.getElementById(h);if(!el)return;const y=scrollY;navAdd('sec'+Date.now(),()=>scrollTo({top:y,behavior:'instant'}));el.scrollIntoView()});
 /* "All Software" button: opens the list of every software. items list se khud banti hai. */
 const mb=document.getElementById('mb'),mp=document.getElementById('mp');
 mp.innerHTML=items.map(i=>`<a href="#software" data-go="${i.id}">${i.n}</a>`).join('');
 /* dono buttons (All Software, Contact) ek hi tarah khulte hain; ek khule to doosra band */
 [[mb,mp],[document.getElementById('cb'),document.getElementById('cp')]].forEach(([b,m])=>{
-const show=o=>{if(o)m.style.maxHeight=Math.max(200,innerHeight-b.getBoundingClientRect().bottom-24)+'px';m.hidden=!o;b.setAttribute('aria-expanded',o)};
+const show=o=>{if(o)navAdd(m.id,()=>show(false));else navDel(m.id);if(o)m.style.maxHeight=Math.max(200,innerHeight-b.getBoundingClientRect().bottom-24)+'px';m.hidden=!o;b.setAttribute('aria-expanded',o)};
 b.addEventListener('click',()=>show(m.hidden));
 document.addEventListener('click',e=>{if(!m.hidden&&!b.contains(e.target)&&(e.target.closest('.mp a')||!m.contains(e.target)))show(false)});
 document.addEventListener('keydown',e=>{if(e.key=='Escape'&&!m.hidden){show(false);b.focus()}})});
@@ -492,7 +533,7 @@ document.querySelectorAll('[data-fd]').forEach(x=>{const i=items.find(y=>y.id==x
 document.querySelectorAll('.hp,.fp').forEach((h,n)=>{const L=h.dataset.im.split(',');let k=0;if(RM)return;setTimeout(()=>setInterval(()=>{if(document.hidden)return;const m=new Image();m.alt='';m.onload=()=>{const o=h.querySelector('img:not(.out)');h.prepend(m);o.classList.add('out');setTimeout(()=>o.remove(),950)};k=(k+1)%L.length;m.src='img/'+L[k]+'.jpg'},+h.dataset.t||4200),n*1400)});
 render();
 const fi=document.getElementById('find'),fx=document.getElementById('findx');let ft=0;
-const fgo=()=>{clearTimeout(ft);if(term==fi.value)return;term=fi.value;render();if(term.trim())fshow()};
+const fgo=()=>{clearTimeout(ft);if(term==fi.value)return;const was=term.trim(),y=scrollY;term=fi.value;if(!term.trim())navDel('find');else if(!was)navAdd('find',()=>{fi.value='';fx.hidden=true;fgo();fi.blur();scrollTo({top:y,behavior:'instant'})});render();if(term.trim())fshow()};
 /* natija header ke foran neeche dikhe */
 const fshow=()=>{const y=grid.getBoundingClientRect().top+scrollY-document.querySelector('.top').offsetHeight-14;scrollTo({top:y,behavior:'instant'})};
 fi.addEventListener('input',()=>{fx.hidden=!fi.value;clearTimeout(ft);ft=setTimeout(fgo,150)});
@@ -515,13 +556,13 @@ const rfit=()=>document.querySelectorAll('.rc').forEach(c=>{const q=c.querySelec
 document.querySelectorAll('.rm').forEach(b=>b.addEventListener('click',()=>{b.textContent=b.closest('.rc').classList.toggle('open')?'Show less':'Read more'}));
 const gt=document.getElementById('gt'),gc=document.getElementById('gc'),gp=document.getElementById('gp'),gn=document.getElementById('gn');
 let gs=null,gt2=gt;
-const open=id=>{const i=items.find(x=>x.id==id);if(!i)return;if(gs)gs.stop();const nt=gt2.cloneNode(false);gt2.replaceWith(nt);gt2=nt;nt.innerHTML=i.img.map(s=>`<div class="slide">${ph(s,i.n+' screen',false)}</div>`).join('');qv.classList.add('on');qv.querySelector('.box').scrollTop=0;gs=slider(nt,(k,n)=>{gc.textContent=(k+1)+' / '+n});gp.hidden=gn.hidden=gc.hidden=i.img.length<2;gs.start();document.getElementById('qvt').textContent=i.n;document.getElementById('qk').textContent=i.k;document.getElementById('qd').textContent=i.d;document.getElementById('ql').innerHTML=i.f.map(x=>`<li>${x}</li>`).join('');document.getElementById('qa').innerHTML=i.free?`<a class="btn dl" ${dl(i)}>${i.cta||'Free Download'}</a>${i.cta?`<p></p><a class="btn gold" href="${ask(i)}" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Ask on WhatsApp</a>`:FREE}`:`<div class="qab">${ins(i,'btn dl big')}<a class="btn gold" href="${askw(i)}" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Ask on WhatsApp</a></div>${inote(i)}`;document.getElementById('qx').focus()};
-const close=()=>{qv.classList.remove('on');if(gs)gs.stop()};
+const open=id=>{const i=items.find(x=>x.id==id);if(!i)return;if(gs)gs.stop();const nt=gt2.cloneNode(false);gt2.replaceWith(nt);gt2=nt;nt.innerHTML=i.img.map(s=>`<div class="slide">${ph(s,i.n+' screen',false)}</div>`).join('');navAdd('qv',close);qv.classList.add('on');qv.querySelector('.box').scrollTop=0;gs=slider(nt,(k,n)=>{gc.textContent=(k+1)+' / '+n});gp.hidden=gn.hidden=gc.hidden=i.img.length<2;gs.start();document.getElementById('qvt').textContent=i.n;document.getElementById('qk').textContent=i.k;document.getElementById('qd').textContent=i.d;document.getElementById('ql').innerHTML=i.f.map(x=>`<li>${x}</li>`).join('');document.getElementById('qa').innerHTML=i.free?`<a class="btn dl" ${dl(i)}>${i.cta||'Free Download'}</a>${i.cta?`<p></p><a class="btn gold" href="${ask(i)}" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Ask on WhatsApp</a>`:FREE}`:`<div class="qab">${ins(i,'btn dl big')}<a class="btn gold" href="${askw(i)}" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Ask on WhatsApp</a></div>${inote(i)}`;document.getElementById('qx').focus()};
+const close=()=>{navDel('qv');qv.classList.remove('on');if(gs)gs.stop()};
 grid.addEventListener('click',e=>{const c=e.target.closest('.ca');if(c){e.stopPropagation();sl.get(c.parentNode.querySelector('.ctrack')).go(+c.dataset.c);return}const b=e.target.closest('[data-q]');if(b)open(b.dataset.q)});
 /* video popup: the YouTube player is made on press and removed on close, so nothing loads before and the sound stops */
 const vp=document.getElementById('vp'),vf=document.getElementById('vf'),vx=document.getElementById('vx');let vb=null;
-const vopen=(id,b)=>{const i=id=='intro'?{n:'Our Software & Services'}:items.find(x=>x.id==id);if(!i||!videos[id])return;vb=b;const w=id=='intro'?wa('I want to know about your software'):i.vwa?ask(i):'';vp.classList.toggle('hw',!!w);if(w)document.getElementById('vwa').href=w;document.getElementById('vt').textContent=i.n;let f;if(videos[id].endsWith('.mp4')){f=document.createElement('video');f.controls=f.autoplay=f.playsInline=true;f.setAttribute('controlslist','nodownload');f.setAttribute('aria-label',i.n+' video');f.src=videos[id]}else{f=document.createElement('iframe');f.title=i.n+' video';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';f.src=videos[id]+'?autoplay=1&playsinline=1&rel=0';}vf.replaceChildren(f);vp.classList.add('on');document.documentElement.style.overflow='hidden';vx.focus()};
-const vclose=()=>{if(!vp.classList.contains('on'))return;const m=vf.querySelector('video');if(m){m.pause();m.removeAttribute('src');m.load()}vf.replaceChildren();vp.classList.remove('on');document.documentElement.style.overflow='';if(vb)vb.focus({preventScroll:true})};
+const vopen=(id,b)=>{const i=id=='intro'?{n:'Our Software & Services'}:items.find(x=>x.id==id);if(!i||!videos[id])return;vb=b;const w=id=='intro'?wa('I want to know about your software'):i.vwa?ask(i):'';vp.classList.toggle('hw',!!w);if(w)document.getElementById('vwa').href=w;document.getElementById('vt').textContent=i.n;let f;if(videos[id].endsWith('.mp4')){f=document.createElement('video');f.controls=f.autoplay=f.playsInline=true;f.setAttribute('controlslist','nodownload');f.setAttribute('aria-label',i.n+' video');f.src=videos[id]}else{f=document.createElement('iframe');f.title=i.n+' video';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';f.src=videos[id]+'?autoplay=1&playsinline=1&rel=0';}vf.replaceChildren(f);navAdd('vp',vclose);vp.classList.add('on');document.documentElement.style.overflow='hidden';vx.focus()};
+const vclose=()=>{if(!vp.classList.contains('on'))return;navDel('vp');const m=vf.querySelector('video');if(m){m.pause();m.removeAttribute('src');m.load()}vf.replaceChildren();vp.classList.remove('on');document.documentElement.style.overflow='';if(vb)vb.focus({preventScroll:true})};
 grid.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)vopen(b.dataset.v,b)});
 const intro=document.getElementById('intro');intro.onclick=()=>vopen('intro',intro);intro.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();vopen('intro',intro)}};
 vx.onclick=vclose;vp.addEventListener('click',e=>{if(e.target===vp)vclose()});
