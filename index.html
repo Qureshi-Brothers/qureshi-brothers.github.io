@@ -22,7 +22,7 @@
    LAYOUT strip, logo, categories, 3-phone hero, trust row, software catalogue, chat band, steps, footer */
 :root{color-scheme:light;--bg:#fbfbfe;--ink:#0d1020;--soft:#555a70;--line:#e6e6f2;--em:#4f46e5;--gold:#7c3aed;--tint:#f1effc;--g3:linear-gradient(90deg,#4f46e5,#a855f7,#ec4899);--g3d:linear-gradient(135deg,#4f46e5,#9333ea 55%,#db2777);--stage:radial-gradient(120% 90% at 30% 15%,#faf8ff 0%,#e0dcff 45%,#f3c9e6 100%)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:90px}
+html{scroll-behavior:smooth;scroll-padding-top:185px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Inter,system-ui,sans-serif;font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
 a{color:inherit}button{font:inherit;cursor:pointer}img{max-width:100%;display:block}
@@ -181,7 +181,8 @@ footer ul a{text-decoration:none}footer ul a:hover{color:var(--gold)}
 .cs .phone,.slide .phone{will-change:transform}
 .free{background:#14803c;color:#fff}
 .b.dl{background:#14803c;border-color:#14803c}.b.dl:hover{background:#0f6630}
-.find{scroll-margin-top:130px;position:relative;max-width:620px;margin:22px auto 0;color:#4a4e63}.find svg{position:absolute;left:18px;top:50%;width:22px;height:22px;transform:translateY(-50%);pointer-events:none}.find input{width:100%;height:56px;box-sizing:border-box;border:1.5px solid #c9c3f5;border-radius:16px;background:#fff;color:#0d1020;font:500 17px Inter,system-ui,sans-serif;padding:0 54px;box-shadow:0 10px 26px rgba(80,60,160,.1);-webkit-appearance:none;appearance:none}.find input::placeholder{color:#6b7086;opacity:1}.find input::-webkit-search-cancel-button{display:none}.find input:focus{outline:3px solid #a855f7;outline-offset:1px}.find button{position:absolute;right:6px;top:6px;width:44px;height:44px;border:0;background:none;color:#4a4e63;font-size:26px;cursor:pointer}.nofind{grid-column:1/-1;text-align:center;padding:26px 0}.nofind p{margin:0 0 16px;font-size:17px}@media(max-width:600px){.find input{font-size:16px;padding:0 46px 0 48px}.find svg{left:15px}}
+.find{position:relative;max-width:620px;margin:0 auto 10px;color:#4a4e63}.find svg{position:absolute;left:18px;top:50%;width:22px;height:22px;transform:translateY(-50%);pointer-events:none}.find input{width:100%;height:46px;box-sizing:border-box;border:1.5px solid #c9c3f5;border-radius:16px;background:#fff;color:#0d1020;font:500 17px Inter,system-ui,sans-serif;padding:0 54px;-webkit-appearance:none;appearance:none}.find input::placeholder{color:#6b7086;opacity:1}.find input::-webkit-search-cancel-button{display:none}.find input:focus{outline:3px solid #a855f7;outline-offset:1px}.find button{position:absolute;right:2px;top:1px;width:44px;height:44px;border:0;background:none;color:#4a4e63;font-size:26px;cursor:pointer}.nofind{grid-column:1/-1;text-align:center;padding:26px 0}.nofind p{margin:0 0 16px;font-size:17px}@media(max-width:600px){.find input{font-size:16px;padding:0 46px 0 48px}.find svg{left:15px}}
+.icons a.srch{display:none}
 .dtot{min-height:92px;margin:26px 0 20px;text-align:center;font-size:16px;font-weight:600;color:#4a4e63}.dtot b{display:block;font-size:52px;line-height:1.15;font-weight:800;letter-spacing:-.03em;color:#14803c;font-variant-numeric:tabular-nums}
 .note{color:var(--soft);font-size:13px;line-height:1.45;margin:9px 0 0}
 .qab{display:flex;flex-wrap:wrap;gap:12px}.hdl{background:#14803c;color:#fff;padding:0 28px}.hdl:hover{background:#0f6630}@media(max-width:600px){.hero .btns .btn.hdl{flex:1 1 100%}.qab .btn{flex:1 1 100%;justify-content:center}}
@@ -270,6 +271,7 @@ footer h3{color:#0d1020;font-size:18px}footer ul a:hover{color:#7c3aed}
 <a class="btn blue hb" href="https://wa.me/923212802606?text=Assalam%20o%20Alaikum%2C%20I%20want%20a%20free%20demo" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Free demo</a>
 <a class="btn blue hb" href="https://apps.qureshibrothers.digital">Login</a>
 </div></div>
+<div class="find" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4" stroke-linecap="round"/></svg><input id="find" type="search" placeholder="Search: milk, school, bike" aria-label="Search software" autocomplete="off" enterkeyhint="search"><button type="button" id="findx" aria-label="Clear search" hidden>&times;</button></div>
 <nav class="cats" id="cats"></nav>
 </div></header>
 
@@ -292,7 +294,6 @@ footer h3{color:#0d1020;font-size:18px}footer ul a:hover{color:#7c3aed}
 
 <section class="wrap" id="software">
 <div class="ctitle"><h2>Our Software</h2><p>Tap any card to see all photos of that app</p></div>
-<div class="find" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4" stroke-linecap="round"/></svg><input id="find" type="search" placeholder="Search: milk, school, bike" aria-label="Search software" autocomplete="off" enterkeyhint="search"><button type="button" id="findx" aria-label="Clear search" hidden>&times;</button></div>
 <div class="bar">
 <div class="chips" role="group" aria-label="Filter">
 <button class="chip" data-f="all" aria-pressed="true">All software<i></i></button>
@@ -471,9 +472,11 @@ document.querySelectorAll('.hp').forEach((h,n)=>{const L=h.dataset.im.split(',')
 render();
 const fi=document.getElementById('find'),fx=document.getElementById('findx');let ft=0;
 const chipsOn=()=>document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f==filt));
-const fgo=()=>{clearTimeout(ft);if(term==fi.value)return;term=fi.value;filt='all';chipsOn();render()};
+const fgo=()=>{clearTimeout(ft);if(term==fi.value)return;term=fi.value;filt='all';chipsOn();render();if(term.trim())fshow()};
+/* natija header ke foran neeche dikhe */
+const fshow=()=>{const y=grid.getBoundingClientRect().top+scrollY-document.querySelector('.top').offsetHeight-14;scrollTo({top:y,behavior:'instant'})};
 fi.addEventListener('input',()=>{fx.hidden=!fi.value;clearTimeout(ft);ft=setTimeout(fgo,150)});
-fi.addEventListener('keydown',e=>{if(e.key=='Enter'){fgo();fi.blur();document.querySelector('.find').scrollIntoView({block:'start'})}});
+fi.addEventListener('keydown',e=>{if(e.key=='Enter'){fgo();fi.blur();if(term.trim())fshow()}});
 fx.addEventListener('click',()=>{fi.value='';fx.hidden=true;fgo();fi.focus()});
 document.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',()=>{filt=c.dataset.f;fi.value=term='';fx.hidden=true;document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===c));render()}));
 const rail=document.getElementById('rail'),ib=document.getElementById('inds');
