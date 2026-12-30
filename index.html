@@ -248,6 +248,15 @@ footer h3{color:#0d1020;font-size:18px}footer ul a:hover{color:#7c3aed}
 .vx{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#0d1020;font-size:26px;line-height:1;cursor:pointer}
 .vf{aspect-ratio:9/16;background:#000;border-radius:16px;overflow:hidden}.vf iframe,.vf video{display:block;width:100%;height:100%;border:0}
 .vx:focus-visible{outline:3px solid #a855f7;outline-offset:2px}
+/* Free Software banner: phone ki photos (data-im) khud badalti hain */
+.fb{position:relative;isolation:isolate;overflow:hidden;display:grid;grid-template-columns:1.25fr 1fr 1fr;align-items:center;gap:22px;width:min(100%,900px);margin:30px auto 0;padding:26px 30px;border-radius:28px;background:linear-gradient(135deg,#064e3b,#15803d);color:#fff;box-shadow:0 22px 50px rgba(20,80,60,.28)}
+.ft{text-align:left}.fb h2{font-size:clamp(32px,4.6vw,50px);line-height:1.05;margin:0 0 10px;color:#fff}.ft p{margin:0;font-size:17px;line-height:1.45;color:#fff}
+.fa{display:flex;flex-direction:column;align-items:center;min-width:0}.fa h3{font-size:16.5px;line-height:1.2;margin:14px 0 10px;color:#fff;letter-spacing:-.02em}
+.fp{position:relative;width:min(100%,136px);aspect-ratio:520/1066;padding:0;border:4px solid #0a0b14;border-radius:20px;background:#0a0b14;overflow:hidden;cursor:pointer;box-shadow:0 18px 36px rgba(0,0,0,.35)}
+.fp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;border-radius:15px;transition:opacity .9s ease,transform .9s ease}.fp img.out{opacity:0;transform:scale(1.05)}
+.fdl{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:13px;background:#fff;color:#0f5c33;font-weight:700;font-size:16px;text-decoration:none}.fdl:hover{background:#e9fff2}
+.fp:focus-visible,.fdl:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media(max-width:700px){.fb{grid-template-columns:1fr 1fr;align-items:start;gap:18px 12px;padding:22px 12px;border-radius:24px}.ft{grid-column:1/-1;text-align:center}.ft p{font-size:16px}.fp{width:116px}.fa h3{font-size:15px;min-height:2.4em;display:flex;align-items:center;text-align:center}}
 .vh2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}#software{padding-top:36px}#software .count{display:block;margin:0 0 18px;text-align:center}#software .count[hidden]{display:none}
 .cats{position:relative;gap:12px!important;justify-content:center;align-items:center;overflow:visible}
 .cats button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border:0;border-radius:14px;background:var(--g3d);color:#fff;font:600 15.5px Inter,system-ui,sans-serif;cursor:pointer}.cats button svg{width:18px;height:18px;transition:transform .2s}.cats button[aria-expanded=true] svg{transform:rotate(180deg)}
@@ -280,6 +289,11 @@ footer h3{color:#0d1020;font-size:18px}footer ul a:hover{color:#7c3aed}
 <h1>Your full business.<br><span>In your phone.</span></h1>
 <p class="sub">Easy software for shops, clinics, restaurants, schools and homes. See a free demo first, then buy.</p>
 <div class="btns"><a class="btn hgo" href="https://wa.me/923212802606?text=Assalam%20o%20Alaikum%2C%20I%20want%20a%20free%20demo" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Free demo</a><a class="btn hgo" href="https://apps.qureshibrothers.digital">Login</a><a class="btn hdl" href="https://apps.qureshibrothers.digital/download/" target="_blank" rel="noopener">Download apps</a></div>
+<div class="fb" id="free" role="group" aria-labelledby="fbh">
+<div class="ft"><h2 id="fbh">Free Software</h2><p>Free for everyone. Download and start using it.</p></div>
+<div class="fa"><button type="button" class="fp" data-go="qaza" data-t="2800" data-im="qazan1,qazan3,qazan4,qazan2,qazan5,qazan6,qazan7" aria-label="See Qaza Namaz Tracker"><img src="img/qazan1.jpg" alt=""></button><h3>Qaza Namaz Tracker</h3><span data-fd="qaza"></span></div>
+<div class="fa"><button type="button" class="fp" data-go="rijal" data-t="2800" data-im="rijal1,rijal2,rijal3,rijal4,rijal5,rijal6,rijal7" aria-label="See Rijal ul Fajr"><img src="img/rijal1.jpg" alt=""></button><h3>Rijal ul Fajr</h3><span data-fd="rijal"></span></div>
+</div>
 <div class="intro" id="intro" role="button" tabindex="0" aria-labelledby="introh"><span class="it"><img src="img/taaruf.jpg" width="360" height="640" alt=""><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4.5v15l12-7.5z"/></svg></i></span><span><h2 id="introh">Our Software &amp; Services</h2><span class="ib"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>Watch video</span></span></div>
 <div class="h3d" aria-hidden="true">
 <div class="hp l" data-im="silver1,clinic1,water1"><img src="img/silver1.jpg" alt=""></div>
@@ -475,7 +489,8 @@ const l=run((y,w)=>y.startsWith(w),t.join('').length>2);return l.length?l:run((y
 let term='';
 const render=()=>{const l=find(term)||items;if(cio)cio.disconnect();sl.forEach(x=>x.stop());sl.clear();grid.innerHTML=l.length?l.map(card).join(''):`<div class="nofind"><p>No software found for this. We can make it for you.</p><a class="btn gold" href="${wa('I want software for: '+term.trim())}" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Ask on WhatsApp</a></div>`;count.hidden=!term.trim();count.textContent='Showing '+l.length+' of '+items.length+' software';grid.querySelectorAll('.ctrack').forEach(t=>{const no=t.parentNode.querySelector('.nshot');sl.set(t,slider(t,(k,n)=>{no.textContent=(k+1)+' / '+n},()=>qv.classList.contains('on')));if(cio)cio.observe(t)})};
 document.querySelectorAll('.chip').forEach(c=>c.lastElementChild.textContent=c.dataset.f=='all'?items.length:items.filter(i=>i.g==c.dataset.f).length);
-document.querySelectorAll('.hp').forEach((h,n)=>{const L=h.dataset.im.split(',');let k=0;if(RM)return;setTimeout(()=>setInterval(()=>{if(document.hidden)return;const m=new Image();m.alt='';m.onload=()=>{const o=h.querySelector('img:not(.out)');h.prepend(m);o.classList.add('out');setTimeout(()=>o.remove(),950)};k=(k+1)%L.length;m.src='img/'+L[k]+'.jpg'},4200),n*1400)});
+document.querySelectorAll('[data-fd]').forEach(x=>{const i=items.find(y=>y.id==x.dataset.fd);x.innerHTML=`<a class="fdl" ${dl(i)} aria-label="Download ${i.n}">Download</a>`});
+document.querySelectorAll('.hp,.fp').forEach((h,n)=>{const L=h.dataset.im.split(',');let k=0;if(RM)return;setTimeout(()=>setInterval(()=>{if(document.hidden)return;const m=new Image();m.alt='';m.onload=()=>{const o=h.querySelector('img:not(.out)');h.prepend(m);o.classList.add('out');setTimeout(()=>o.remove(),950)};k=(k+1)%L.length;m.src='img/'+L[k]+'.jpg'},+h.dataset.t||4200),n*1400)});
 render();
 const fi=document.getElementById('find'),fx=document.getElementById('findx');let ft=0;
 const fgo=()=>{clearTimeout(ft);if(term==fi.value)return;term=fi.value;render();if(term.trim())fshow()};
