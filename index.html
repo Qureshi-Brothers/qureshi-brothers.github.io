@@ -181,7 +181,7 @@ footer ul a{text-decoration:none}footer ul a:hover{color:var(--gold)}
 .cs .phone,.slide .phone{will-change:transform}
 .free{background:#14803c;color:#fff}
 .b.dl{background:#14803c;border-color:#14803c}.b.dl:hover{background:#0f6630}
-.dtot{min-height:34px;margin:18px 0 0;font-size:16px;font-weight:600;color:#4a4e63}.dtot b{font-size:26px;font-weight:800;color:#14803c;margin-right:3px}
+.dtot{min-height:92px;margin:26px 0 20px;text-align:center;font-size:16px;font-weight:600;color:#4a4e63}.dtot b{display:block;font-size:52px;line-height:1.15;font-weight:800;letter-spacing:-.03em;color:#14803c;font-variant-numeric:tabular-nums}
 .note{color:var(--soft);font-size:13px;line-height:1.45;margin:9px 0 0}
 .btn.dl{background:#14803c;color:#fff}.btn.dl:hover{background:#0f6630}
 .chip i{font-style:normal;opacity:.7;margin-left:7px}
@@ -277,7 +277,6 @@ footer h3{color:#0d1020;font-size:18px}footer ul a:hover{color:#7c3aed}
 <h1>Your full business.<br><span>In your phone.</span></h1>
 <p class="sub">Easy software for shops, clinics, restaurants, schools and homes. See a free demo first, then buy.</p>
 <div class="btns"><a class="btn hgo" href="https://wa.me/923212802606?text=Assalam%20o%20Alaikum%2C%20I%20want%20a%20free%20demo" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Free demo</a><a class="btn hlo" href="https://apps.qureshibrothers.digital">Login</a></div>
-<p class="dtot" id="dtot" aria-live="polite"></p>
 <div class="intro" id="intro" role="button" tabindex="0" aria-labelledby="introh"><span class="it"><img src="img/taaruf.jpg" width="360" height="640" alt=""><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4.5v15l12-7.5z"/></svg></i></span><span><h2 id="introh">Our Software &amp; Services</h2><span class="ib"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>Watch video</span></span></div>
 <div class="h3d" aria-hidden="true">
 <div class="hp l" data-im="silver1,clinic1,water1"><img src="img/silver1.jpg" alt=""></div>
@@ -344,6 +343,7 @@ footer h3{color:#0d1020;font-size:18px}footer ul a:hover{color:#7c3aed}
 <div><h3>Get your own software</h3><ul><li>Your work is not on the list? We will make new software for your work.</li></ul>
 <p><a class="btn gold" style="min-height:46px;padding:0 20px" href="https://wa.me/923212802606?text=I%20want%20software%20for%20my%20business" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Order Your Software</a></p></div>
 </div>
+<div class="dtot" id="dtot"></div>
 <div class="fbot"><span>&copy; 2026 Qureshi Software Hub</span><span>Names and amounts in photos are samples only</span></div>
 </div></footer>
 
@@ -413,7 +413,11 @@ const dl=i=>APK&&i.apk?`href="apk/${i.apk}" download="${i.apk}" data-hit="${i.id
 const FREE=APK?'<p class="note">Tap Download, open the file and tap <b>Install</b>. If your phone asks for permission, tap <b>Allow</b>. Then make your free account in the app.</p>':'<p class="note">Tap Download and make your free account. To keep the app on your phone, open the browser menu and choose <b>Add to Home screen</b>.</p>';
 /* download counter: real APK downloads only, kept in Supabase table site_downloads (QSH Platform). A second tap within 10 minutes is not counted again. */
 const dn={};
-const dshow=()=>{const v=Object.values(dn);if(!v.length)return;const n=v.reduce((x,y)=>x+Number(y),0);document.getElementById('dtot').innerHTML='<b>'+n.toLocaleString('en-US')+'</b> app '+(n==1?'download':'downloads')};
+/* total at the bottom of the page: counts up 1, 2, 3... when it comes on screen and stops at the real number */
+let dcur=0,dseen=false,draf=0;
+const dput=n=>{document.getElementById('dtot').innerHTML='<b>'+n.toLocaleString('en-US')+'</b>'+(n==1?'App download':'App downloads')};
+const dshow=()=>{const v=Object.values(dn);if(!v.length)return;const n=v.reduce((x,y)=>x+Number(y),0);cancelAnimationFrame(draf);if(!dseen){dput(0);return}if(matchMedia('(prefers-reduced-motion: reduce)').matches||n<=dcur){dcur=n;dput(n);return}const from=dcur,ms=Math.min(2500,Math.max(500,(n-from)*250)),t0=performance.now();const step=t=>{const q=Math.min(1,Math.max(0,(t-t0)/ms));dcur=Math.round(from+(n-from)*q);dput(dcur);if(q<1)draf=requestAnimationFrame(step)};draf=requestAnimationFrame(step)};
+new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){dseen=true;o.disconnect();dshow()}},{threshold:.5}).observe(document.getElementById('dtot'));
 const drpc=(f,b)=>fetch('https://xilgfekxxvflfqhlmiye.supabase.co/rest/v1/rpc/'+f,{method:'POST',keepalive:true,headers:{apikey:'sb_publishable_4o5xZtT2hjVcOll7zdAcbA_BQLZ86wS','Content-Type':'application/json'},body:JSON.stringify(b)}).then(r=>r.ok?r.json():Promise.reject(r.status));
 drpc('site_download_counts',{}).then(d=>{for(const k in d)dn[k]=Math.max(dn[k]||0,d[k]);dshow()}).catch(()=>{});
 document.addEventListener('click',e=>{const a=e.target.closest('[data-hit]');if(!a)return;const id=a.dataset.hit,k='dl_'+id;try{if(Date.now()-(+localStorage.getItem(k)||0)<6e5)return;localStorage.setItem(k,Date.now())}catch(x){}drpc('site_download_hit',{p_app:id}).then(n=>{if(n!=null){dn[id]=n;dshow()}}).catch(()=>{try{localStorage.removeItem(k)}catch(x){}})});
