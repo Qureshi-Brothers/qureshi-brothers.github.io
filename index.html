@@ -72,10 +72,7 @@ a{color:inherit}button{font:inherit;cursor:pointer}img{max-width:100%;display:bl
 .hc{position:absolute;z-index:3;background:rgba(255,255,255,.9);backdrop-filter:blur(10px);border-radius:16px;padding:10px 16px;font-size:13px;line-height:1.35;color:#4a4e63;text-align:left;box-shadow:0 14px 30px rgba(80,60,160,.18)}
 .hc b{display:block;font-size:18px;color:#0d1020;letter-spacing:-.02em}
 .hc.a{left:3%;top:9%}.hc.c{right:3%;bottom:14%}
-.hst{max-width:1100px;margin:26px auto 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;text-align:left}
-.hst div{background:#fff;border-radius:20px;padding:16px 18px;box-shadow:0 10px 30px rgba(30,30,80,.08);color:#4a4e63;font-size:14.5px;line-height:1.4}
-.hst b{display:block;font-size:24px;line-height:1.2;color:#0d1020;letter-spacing:-.03em}
-@media(max-width:600px){.hero .btns .btn{flex:1 1 0;padding:0 12px}.h3d{--w:min(38vw,170px);margin-top:28px}.hp.l{margin-left:calc(var(--w)*-1.36)}.hp.r{margin-left:calc(var(--w)*.36)}.hc{padding:7px 11px;font-size:11.5px;border-radius:13px}.hc b{font-size:14px}.hc.a{left:0;top:0}.hc.c{right:0;bottom:4%}.hst{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.hst div{padding:13px 14px;font-size:13.5px}.hst b{font-size:20px}}
+@media(max-width:600px){.hero .btns .btn{flex:1 1 0;padding:0 12px}.h3d{--w:min(38vw,170px);margin-top:28px}.hp.l{margin-left:calc(var(--w)*-1.36)}.hp.r{margin-left:calc(var(--w)*.36)}.hc{padding:7px 11px;font-size:11.5px;border-radius:13px}.hc b{font-size:14px}.hc.a{left:0;top:0}.hc.c{right:0;bottom:4%}}
 .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 26px;border-radius:3px;font-weight:600;text-decoration:none;font-size:16px;border:0}
 .btn svg{width:20px;height:20px}
@@ -251,6 +248,12 @@ footer h3{color:#0d1020;font-size:18px}footer ul a:hover{color:#7c3aed}
 .vx{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#0d1020;font-size:26px;line-height:1;cursor:pointer}
 .vf{aspect-ratio:9/16;background:#000;border-radius:16px;overflow:hidden}.vf iframe,.vf video{display:block;width:100%;height:100%;border:0}
 .vx:focus-visible{outline:3px solid #a855f7;outline-offset:2px}
+.cats{position:relative;justify-content:center;align-items:center;overflow:visible}
+.cats button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border:0;border-radius:14px;background:var(--g3d);color:#fff;font:600 15.5px Inter,system-ui,sans-serif;cursor:pointer}.cats button svg{width:18px;height:18px;transition:transform .2s}.cats button[aria-expanded=true] svg{transform:rotate(180deg)}
+.cats button:focus-visible,.mp a:focus-visible{outline:3px solid #a855f7;outline-offset:2px}
+.mp{position:absolute;left:0;right:0;top:calc(100% - 4px);z-index:6;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:14px;background:#fff;border-radius:20px;box-shadow:0 24px 60px rgba(40,30,100,.28);overflow-y:auto;overscroll-behavior:contain}.mp[hidden]{display:none}
+.cats .mp a{display:flex;align-items:center;min-height:48px;padding:6px 12px;border:0;border-radius:12px;background:#f4f2ff;color:#0d1020;font-weight:600;font-size:14.5px;line-height:1.25}.cats .mp a:hover{background:#e6e1ff;color:#4338ca}
+@media(max-width:900px){.mp{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -267,7 +270,7 @@ footer h3{color:#0d1020;font-size:18px}footer ul a:hover{color:#7c3aed}
 <div class="row1">
 <a class="logo" href="#top" aria-label="Qureshi Software Hub"><img src="img/logo-icon.png" width="64" height="64" alt="Qureshi Software Hub logo"><span><b>Qureshi</b><small>SOFTWARE HUB</small></span></a>
 <div class="find" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4" stroke-linecap="round"/></svg><input id="find" type="search" placeholder="Search software" aria-label="Search software" autocomplete="off" enterkeyhint="search"><button type="button" id="findx" aria-label="Clear search" hidden>&times;</button></div></div>
-<nav class="cats" id="cats"></nav>
+<nav class="cats" id="cats"><button type="button" id="mb" aria-expanded="false" aria-controls="mp">All Software<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><a href="#rabta">Contact</a><div class="mp" id="mp" hidden></div></nav>
 </div></header>
 
 <main id="top">
@@ -283,19 +286,8 @@ footer h3{color:#0d1020;font-size:18px}footer ul a:hover{color:#7c3aed}
 <div class="hp m" data-im="mshop1,clinic4,rest5"><img src="img/mshop1.jpg" alt="" fetchpriority="high"></div>
 <div class="hc a"><b>Free demo</b>see it before you buy</div><div class="hc c"><b>Your own logo</b>and shop name on the app</div>
 </div>
-<div class="hst"><div><b id="hn">16</b>ready software</div><div><b>Free</b>demo before you buy</div><div><b>3</b>languages: Urdu, Roman, English</div><div><b>WhatsApp</b>help when you need it</div></div>
 </section>
 
-
-<!-- Asli Google reviews, unhi ke lafzon mein. Naya review: Google profile se hu-ba-hu copy karein, khud se na likhein. -->
-<section class="wrap" id="reviews">
-<div class="ctitle"><h2>What people say</h2><p>Real reviews from our Google page</p></div>
-<div class="rcs">
-<figure class="rc"><div class="rs" role="img" aria-label="5 out of 5 stars">★★★★★</div><blockquote>Qureshi Software Hub ka bohat shukriya. Maine un se apne bade bhai ki bike mechanic shop ke liye software banwaya hai. Mere bhai ko likhna parhna nahi aata, lekin is software ke voice system ne un ka kaam bohat aasaan kar diya hai. Ab woh bol kar (voice se) asaani se bill bana lete hain, saare purane bills sun lete hain aur voice ke zariye hi inventory bhi add kar lete hain. Unparh ya kam parhe likhe dukaandaron ke liye yeh ek behtareen aur aasaan software hai. Qureshi Software Hub ki team ka kaam aur support lajawab hai. Main inhein dil se recommend karta hoon!</blockquote><button type="button" class="rm" hidden>Read more</button><figcaption><i aria-hidden="true">S</i><span><b>Shahbaz Siyal</b><small>Bike Mechanic software · Google review</small></span></figcaption></figure>
-<figure class="rc"><div class="rs" role="img" aria-label="5 out of 5 stars">★★★★★</div><blockquote>Qureshi Software Hub ki services waqai bohat zabardast hain. Maine in se Qaza Namaz ka software hasil kiya hai, jo bilkul free hai. Ye bohat hi acha aur mufeed software hai, jo namazon ka hisaab rakhne mein madad karta hai. Inka kaam bohat professional hai aur logon ki sahulat ke liye free software provide karna qabil-e-tareef hai. Allah inke karobar mein barkat ata farmaye aur inhein mazeed taraqqi de. Ameen! Main Qureshi Software Hub ki services recommend karta hoon.</blockquote><button type="button" class="rm" hidden>Read more</button><figcaption><i aria-hidden="true">M</i><span><b>Muhammad Nazeer</b><small>Qaza Namaz Tracker · Google review</small></span></figcaption></figure>
-</div>
-<div class="btns"><a class="btn line" href="https://g.page/r/CWJjAR2k5OIZECE/review" target="_blank" rel="noopener">Give your review ⭐</a></div>
-</section>
 
 <section class="wrap" id="software">
 <div class="ctitle"><h2>Our Software</h2><p>Tap any card to see all photos of that app</p></div>
@@ -330,6 +322,14 @@ footer h3{color:#0d1020;font-size:18px}footer ul a:hover{color:#7c3aed}
 <div class="st"><b>1</b><h3>Talk on WhatsApp</h3><p>Tell us about your work and what you need.</p></div>
 <div class="st"><b>2</b><h3>Free demo</h3><p>See the software working. Tell us what to change.</p></div>
 <div class="st"><b>3</b><h3>Start on your phone</h3><p>We install it on your phone and teach you how to use it.</p></div>
+</div>
+</section>
+<!-- Asli Google reviews, unhi ke lafzon mein. Naya review: Google profile se hu-ba-hu copy karein, khud se na likhein. -->
+<section class="wrap" id="reviews">
+<div class="ctitle"><h2>What people say</h2><p>Real reviews from our Google page</p></div>
+<div class="rcs">
+<figure class="rc"><div class="rs" role="img" aria-label="5 out of 5 stars">★★★★★</div><blockquote>Qureshi Software Hub ka bohat shukriya. Maine un se apne bade bhai ki bike mechanic shop ke liye software banwaya hai. Mere bhai ko likhna parhna nahi aata, lekin is software ke voice system ne un ka kaam bohat aasaan kar diya hai. Ab woh bol kar (voice se) asaani se bill bana lete hain, saare purane bills sun lete hain aur voice ke zariye hi inventory bhi add kar lete hain. Unparh ya kam parhe likhe dukaandaron ke liye yeh ek behtareen aur aasaan software hai. Qureshi Software Hub ki team ka kaam aur support lajawab hai. Main inhein dil se recommend karta hoon!</blockquote><button type="button" class="rm" hidden>Read more</button><figcaption><i aria-hidden="true">S</i><span><b>Shahbaz Siyal</b><small>Bike Mechanic software · Google review</small></span></figcaption></figure>
+<figure class="rc"><div class="rs" role="img" aria-label="5 out of 5 stars">★★★★★</div><blockquote>Qureshi Software Hub ki services waqai bohat zabardast hain. Maine in se Qaza Namaz ka software hasil kiya hai, jo bilkul free hai. Ye bohat hi acha aur mufeed software hai, jo namazon ka hisaab rakhne mein madad karta hai. Inka kaam bohat professional hai aur logon ki sahulat ke liye free software provide karna qabil-e-tareef hai. Allah inke karobar mein barkat ata farmaye aur inhein mazeed taraqqi de. Ameen! Main Qureshi Software Hub ki services recommend karta hoon.</blockquote><button type="button" class="rm" hidden>Read more</button><figcaption><i aria-hidden="true">M</i><span><b>Muhammad Nazeer</b><small>Qaza Namaz Tracker · Google review</small></span></figcaption></figure>
 </div>
 </section>
 <section class="wrap rev"><div class="ctitle" style="padding-bottom:18px"><h2>Like our work?</h2><p>Please give a review on Google. It helps other people.</p></div>
@@ -419,7 +419,13 @@ const items=[
 ];
 const inds=[['chat_clinic','Clinic'],['chat_doctor','Doctor'],['chat_restaurant','Restaurant'],['chat_kitchen','Kitchen screen'],['chat_salon','Salon'],['chat_realestate','Real Estate'],['chat_school','School'],['chat_pharmacy','Pharmacy'],['chat_mobile','Mobile Shop'],['chat_bakery','Bakery'],['chat_gym','Gym']];
 const ph=(src,alt,w)=>`<div class="phone${w?' wide':''}"><img src="img/${src}.jpg" alt="${alt}" loading="lazy"></div>`;
-document.getElementById('cats').innerHTML='<a href="#software">All Software</a>'+items.map(i=>`<a href="#software" data-go="${i.id}">${i.n}</a>`).join('')+'<a href="#rabta">Contact</a>';
+/* "All Software" button: opens the list of every software. items list se khud banti hai. */
+const mb=document.getElementById('mb'),mp=document.getElementById('mp');
+mp.innerHTML=items.map(i=>`<a href="#software" data-go="${i.id}">${i.n}</a>`).join('');
+const mshow=o=>{if(o)mp.style.maxHeight=Math.max(200,innerHeight-mb.getBoundingClientRect().bottom-24)+'px';mp.hidden=!o;mb.setAttribute('aria-expanded',o)};
+mb.addEventListener('click',()=>mshow(mp.hidden));
+document.addEventListener('click',e=>{if(!mp.hidden&&!mb.contains(e.target)&&(e.target.closest('#mp a')||!mp.contains(e.target)))mshow(false)});
+document.addEventListener('keydown',e=>{if(e.key=='Escape'&&!mp.hidden){mshow(false);mb.focus()}});
 document.getElementById('flist').innerHTML=items.map(i=>`<li><a href="#software" data-go="${i.id}">${i.n}</a></li>`).join('');
 const qv=document.getElementById('qv'),grid=document.getElementById('grid'),count=document.getElementById('count');
 let filt='all';
@@ -473,7 +479,6 @@ const l=run((y,w)=>y.startsWith(w),t.join('').length>2);return l.length?l:run((y
 let term='';
 const render=()=>{const l=find(term)||items.filter(i=>filt=='all'||i.g==filt);if(cio)cio.disconnect();sl.forEach(x=>x.stop());sl.clear();grid.innerHTML=l.length?l.map(card).join(''):`<div class="nofind"><p>No software found for this. We can make it for you.</p><a class="btn gold" href="${wa('I want software for: '+term.trim())}" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Ask on WhatsApp</a></div>`;count.textContent='Showing '+l.length+' of '+items.length+' software';grid.querySelectorAll('.ctrack').forEach(t=>{const no=t.parentNode.querySelector('.nshot');sl.set(t,slider(t,(k,n)=>{no.textContent=(k+1)+' / '+n},()=>qv.classList.contains('on')));if(cio)cio.observe(t)})};
 document.querySelectorAll('.chip').forEach(c=>c.lastElementChild.textContent=c.dataset.f=='all'?items.length:items.filter(i=>i.g==c.dataset.f).length);
-document.getElementById('hn').textContent=items.filter(i=>i.id!='chat').length;
 document.querySelectorAll('.hp').forEach((h,n)=>{const L=h.dataset.im.split(',');let k=0;if(RM)return;setTimeout(()=>setInterval(()=>{if(document.hidden)return;const m=new Image();m.alt='';m.onload=()=>{const o=h.querySelector('img:not(.out)');h.prepend(m);o.classList.add('out');setTimeout(()=>o.remove(),950)};k=(k+1)%L.length;m.src='img/'+L[k]+'.jpg'},4200),n*1400)});
 render();
 const fi=document.getElementById('find'),fx=document.getElementById('findx');let ft=0;
