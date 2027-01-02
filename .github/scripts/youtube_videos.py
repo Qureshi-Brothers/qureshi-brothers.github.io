@@ -20,6 +20,7 @@ RULES = {
     "repair": r"\bmobile (phone )?repair",
     "umrah": r"\bumrah?\b",
     "bikecom": r"\b(bike|motor ?cycle)\b.*\b(committee|comm?it?ty|lucky draw)\b",
+    "weld": r"\bwelding\b",
     "chat": r"\bchat ?bot\b|whatsapp bot|chat manager|auto reply",
 }
 
